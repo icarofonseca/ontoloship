@@ -1,0 +1,247 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/ship-core"
+         xmlns="http://example.org/ship-core#">
+
+<owl:Ontology rdf:about="http://example.org/ship-core"/>
+
+<owl:ObjectProperty rdf:about="#aboutPhysical">
+  <rdfs:domain rdf:resource="#Derivative"/>
+  <rdfs:range rdf:resource="#PhysicalEntity"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">about physical</rdfs:label>
+</owl:ObjectProperty>
+
+<owl:Class rdf:about="#PhysicalEntity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">physical entity</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#MaterialObject">
+  <rdfs:subClassOf rdf:resource="#PhysicalEntity"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">material object</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Ship">
+  <rdfs:subClassOf rdf:resource="#MaterialObject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ship</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#StructuralItem">
+  <rdfs:subClassOf rdf:resource="#MaterialObject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">structural item</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Plate">
+  <rdfs:subClassOf rdf:resource="#StructuralItem"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">plate</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Stiffener">
+  <rdfs:subClassOf rdf:resource="#StructuralItem"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">stiffener</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#PrimarySupportingMember">
+  <rdfs:subClassOf rdf:resource="#StructuralItem"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">primary supporting member</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#StructuralAssembly">
+  <rdfs:subClassOf rdf:resource="#StructuralItem"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">structural assembly</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DeckStructure">
+  <rdfs:subClassOf rdf:resource="#StructuralAssembly"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deck structure</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#BulkheadStructure">
+  <rdfs:subClassOf rdf:resource="#StructuralAssembly"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">bulkhead structure</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ShellStructure">
+  <rdfs:subClassOf rdf:resource="#StructuralAssembly"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">shell structure</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Superstructure">
+  <rdfs:subClassOf rdf:resource="#StructuralAssembly"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">superstructure</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Deckhouse">
+  <rdfs:subClassOf rdf:resource="#StructuralAssembly"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deckhouse</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Foundation">
+  <rdfs:subClassOf rdf:resource="#StructuralAssembly"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">foundation</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Equipment">
+  <rdfs:subClassOf rdf:resource="#MaterialObject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">equipment</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Engine">
+  <rdfs:subClassOf rdf:resource="#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">engine</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ElectricMachine">
+  <rdfs:subClassOf rdf:resource="#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">electric machine</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Pump">
+  <rdfs:subClassOf rdf:resource="#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pump</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Propeller">
+  <rdfs:subClassOf rdf:resource="#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">propeller</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DeckMachine">
+  <rdfs:subClassOf rdf:resource="#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">deck machine</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#HatchCover">
+  <rdfs:subClassOf rdf:resource="#Equipment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">hatch cover</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DistributedItem">
+  <rdfs:subClassOf rdf:resource="#MaterialObject"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">distributed item</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Pipe">
+  <rdfs:subClassOf rdf:resource="#DistributedItem"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pipe</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Valve">
+  <rdfs:subClassOf rdf:resource="#DistributedItem"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">valve</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Duct">
+  <rdfs:subClassOf rdf:resource="#DistributedItem"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">duct</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Cable">
+  <rdfs:subClassOf rdf:resource="#DistributedItem"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cable</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Space">
+  <rdfs:subClassOf rdf:resource="#PhysicalEntity"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">space</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#ShipRegion">
+  <rdfs:subClassOf rdf:resource="#Space"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ship region</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Compartment">
+  <rdfs:subClassOf rdf:resource="#Space"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">compartment</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Tank">
+  <rdfs:subClassOf rdf:resource="#Compartment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">tank</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#CargoHold">
+  <rdfs:subClassOf rdf:resource="#Compartment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cargo hold</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Void">
+  <rdfs:subClassOf rdf:resource="#Compartment"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">void</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Interface">
+  <rdfs:subClassOf rdf:resource="#PhysicalEntity"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">interface</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Port">
+  <rdfs:subClassOf rdf:resource="#Interface"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">port</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Connection">
+  <rdfs:subClassOf rdf:resource="#Interface"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">connection</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="http://www.w3.org/ns/prov#Entity">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Derivative">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/prov#Entity"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">derivative</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#System">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">system</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Function">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">function</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Requirement">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">requirement</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#CharacteristicValue">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">characteristic value</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DesignItem">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">design item</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#DesignState">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">design state</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Representation">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">representation</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#Document">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">document</rdfs:label>
+</owl:Class>
+
+<owl:Class rdf:about="#AnalysisResult">
+  <rdfs:subClassOf rdf:resource="#Derivative"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">analysis result</rdfs:label>
+</owl:Class>
+
+
+</rdf:RDF>
