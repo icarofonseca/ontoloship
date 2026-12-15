@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/ship-examples"
+         xmlns="http://example.org/ship-examples#"
+         xmlns:core="http://www.w3.org/2004/02/skos/core#"
+         xmlns:ship="http://example.org/ship-core#">
+
+<owl:Ontology rdf:about="http://example.org/ship-examples">
+  <owl:imports rdf:resource="http://example.org/ship-core"/>
+</owl:Ontology>
+
+<owl:ObjectProperty rdf:about="http://www.w3.org/2004/02/skos/core#inScheme"/>
+
+<owl:DatatypeProperty rdf:about="http://www.w3.org/2004/02/skos/core#notation"/>
+
+<owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel"/>
+
+<owl:Class rdf:about="http://www.w3.org/2004/02/skos/core#ConceptScheme">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#DesignPhaseScheme">
+  <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MaterialGradeScheme">
+  <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SFICodeScheme">
+  <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BasicDesign">
+  <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  <core:inScheme rdf:resource="#DesignPhaseScheme"/>
+  <core:prefLabel xml:lang="en">basic design</core:prefLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AH36">
+  <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  <core:inScheme rdf:resource="#MaterialGradeScheme"/>
+  <core:prefLabel xml:lang="en">AH36 higher-strength hull steel</core:prefLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SFI-801">
+  <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+  <core:inScheme rdf:resource="#SFICodeScheme"/>
+  <core:prefLabel xml:lang="en">Ballast systems, solid ballast</core:prefLabel>
+  <core:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#string">801</core:notation>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Plate-101">
+  <rdf:type rdf:resource="http://example.org/ship-core#Plate"/>
+  <ship:partOf rdf:resource="#Deck-2"/>
+  <ship:madeOf rdf:resource="#AH36"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Deck-2">
+  <rdf:type rdf:resource="http://example.org/ship-core#DeckStructure"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BallastPump-BP01">
+  <rdf:type rdf:resource="http://example.org/ship-core#Pump"/>
+  <ship:locatedIn rdf:resource="#EngineRoom"/>
+  <ship:hasPort rdf:resource="#Suction-1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EngineRoom">
+  <rdf:type rdf:resource="http://example.org/ship-core#Compartment"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#WBT-3P">
+  <rdf:type rdf:resource="http://example.org/ship-core#Tank"/>
+  <ship:boundedBy rdf:resource="#Bulkhead-Fr45"/>
+  <ship:adjacentTo rdf:resource="#CargoHold-3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bulkhead-Fr45">
+  <rdf:type rdf:resource="http://example.org/ship-core#BulkheadStructure"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CargoHold-3">
+  <rdf:type rdf:resource="http://example.org/ship-core#CargoHold"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Suction-1">
+  <rdf:type rdf:resource="http://example.org/ship-core#Port"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pipe-SP07">
+  <rdf:type rdf:resource="http://example.org/ship-core#Pipe"/>
+  <ship:hasPort rdf:resource="#SP07-End-A"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SP07-End-A">
+  <rdf:type rdf:resource="http://example.org/ship-core#Port"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Flange-12">
+  <rdf:type rdf:resource="http://example.org/ship-core#Connection"/>
+  <ship:connectsPort rdf:resource="#SP07-End-A"/>
+  <ship:connectsPort rdf:resource="#Suction-1"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MainEngine">
+  <rdf:type rdf:resource="http://example.org/ship-core#Engine"/>
+  <ship:mountedOn rdf:resource="#EngineSeating"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EngineSeating">
+  <rdf:type rdf:resource="http://example.org/ship-core#Foundation"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BallastSystem">
+  <rdf:type rdf:resource="http://example.org/ship-core#System"/>
+  <ship:groups rdf:resource="#Pipe-SP07"/>
+  <ship:groups rdf:resource="#BallastPump-BP01"/>
+  <ship:performsFunction rdf:resource="#BallastWaterTransfer"/>
+  <ship:classifiedAs rdf:resource="#SFI-801"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#BallastWaterTransfer">
+  <rdf:type rdf:resource="http://example.org/ship-core#Function"/>
+  <ship:aboutPhysical rdf:resource="#BallastPump-BP01"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Volume-1">
+  <rdf:type rdf:resource="http://example.org/ship-core#CharacteristicValue"/>
+  <ship:characterises rdf:resource="#WBT-3P"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ME-item">
+  <rdf:type rdf:resource="http://example.org/ship-core#DesignItem"/>
+  <ship:aboutPhysical rdf:resource="#MainEngine"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ME-state-3">
+  <rdf:type rdf:resource="http://example.org/ship-core#DesignState"/>
+  <ship:aboutPhysical rdf:resource="#MainEngine"/>
+  <ship:stateOf rdf:resource="#ME-item"/>
+  <ship:inPhase rdf:resource="#BasicDesign"/>
+  <ship:revision rdf:datatype="http://www.w3.org/2001/XMLSchema#string">C</ship:revision>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
