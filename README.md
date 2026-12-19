@@ -36,3 +36,29 @@ can be opened in Protégé. Running it from the repository directory overwrites
 the existing `ship_core.owl`, so save any changes to that file first.
 
 When finished, run `deactivate` to leave the virtual environment.
+
+## Convert Gunnerus metadata to OWL
+
+After building the core ontology and installing `owlready2`, run:
+
+```sh
+python parse_gunnerus_metadata.py
+```
+
+This reads `database/gunnerus_metadata.json` and `ship_core.owl`, and creates
+`gunnerus.owl`. The output is a self-contained copy of the core ontology with
+a ship individual, numbered tank individuals, and metadata records. The core
+file and builder are not changed. Use `--input`, `--core`, and `--output` to
+choose other paths; use `--force` to replace an existing output file.
+
+The metadata records preserve the complete JSON structure, including array
+order, repeated entries, nulls, source notes, and correction or supersession
+warnings. Each record has a JSON Pointer; `MetadataEntry` individuals carry
+keys, indexes, types, literal values, and links to nested records. Tank, deck,
+space, and equipment entries have specific record classes. Numbered tank
+records link to `Tank` individuals; unnumbered tank and equipment entries
+remain records because some refer to duplicates, optional items, groups, or
+corrected identifications. The source says the tank data is superseded, so the
+generated individuals should not be assumed to describe the vessel's current
+state. The output retains the core ontology IRI and is an extended copy, not a
+separate ontology to import alongside the original.
