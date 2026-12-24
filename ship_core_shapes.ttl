@@ -1,0 +1,50 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix sc:   <http://example.org/ship-core#> .
+@prefix sch:  <http://example.org/ship-core/shapes#> .
+
+# Validate with RDFS inference on, so that groups / constrains / characterises /
+# describes count as aboutPhysical (they are its subproperties).
+
+sch:DerivativeShape a sh:NodeShape ;
+    sh:targetClass sc:Derivative ;
+    sh:property [
+        sh:path sc:aboutPhysical ;
+        sh:class sc:PhysicalEntity ;
+        sh:minCount 1 ;
+        sh:message "A derivative must refer to at least one physical entity." ;
+    ] .
+
+sch:ConnectionShape a sh:NodeShape ;
+    sh:targetClass sc:Connection ;
+    sh:property [
+        sh:path sc:connectsPort ;
+        sh:class sc:Port ;
+        sh:minCount 2 ;
+        sh:message "A connection must join at least two ports." ;
+    ] .
+
+sch:PortShape a sh:NodeShape ;
+    sh:targetClass sc:Port ;
+    sh:property [
+        sh:path sc:portOf ;
+        sh:maxCount 1 ;
+        sh:message "A port belongs to at most one material object." ;
+    ] .
+
+sch:DesignStateShape a sh:NodeShape ;
+    sh:targetClass sc:DesignState ;
+    sh:property [
+        sh:path sc:stateOf ; sh:class sc:DesignItem ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A design state belongs to exactly one design item." ;
+    ] ;
+    sh:property [
+        sh:path sc:inPhase ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A design state is in exactly one phase." ;
+    ] ;
+    sh:property [
+        sh:path sc:revision ; sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "A design state has exactly one revision." ;
+    ] .
