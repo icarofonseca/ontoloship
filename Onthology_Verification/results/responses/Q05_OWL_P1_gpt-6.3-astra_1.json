@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6.3-astra",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q05",
+  "repetition": 1,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: a name, a number without units, or a comma-separated list of tank numbers.\n\nQuestion:\nWhich tank records have a capacity greater than 10 m³?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6.3-astra",
+  "cached_input_tokens": 0,
+  "status": "completed",
+  "response": "The following six tank records have a capacity greater than 10 m³:\n\n| Tank number | Content | Capacity (m³) |\n|---|---|---:|\n| 2p | Fuel oil | 11.9 |\n| 2sb | Fuel oil | 11.9 |\n| 3p | Technical water | 12.8 |\n| 3sb | Technical water | 12.8 |\n| 5 | Fresh water | 17.0 |\n| 12 | Roll damping tank | 21.2 |\n\nFINAL: 2p, 2sb, 3p, 3sb, 5, 12",
+  "input_tokens": 164052,
+  "output_tokens": 175,
+  "cost_usd": 1.647514,
+  "seconds": 4.5
+}

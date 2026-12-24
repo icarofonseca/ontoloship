@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q04",
+  "repetition": 1,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: a name, a number without units, or a comma-separated list of tank numbers.\n\nQuestion:\nWhat is the capacity of Tank 1?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 0,
+  "status": "completed",
+  "response": "Tank 1 has a capacity of 5.6 m³.\n\nFINAL: 5.6",
+  "input_tokens": 164048,
+  "output_tokens": 66,
+  "cost_usd": 0.020539,
+  "seconds": 1.6
+}

@@ -1,0 +1,32 @@
+﻿configuration,question,repetition,answer,reference,verdict,precision,recall,f1,input_tokens,output_tokens,cost_usd,seconds
+A · HermiT · OWL,Q01,,RV Gunnerus,RV Gunnerus,correct,,,,,,,
+A · HermiT · OWL,Q02,,26,26,correct,,,,,,,
+A · HermiT · OWL,Q03,,14,14,correct,,,,,,,
+A · HermiT · OWL,Q04,,5.6,5.6,correct,,,,,,,
+A · HermiT · OWL,Q05,,"2p, 2sb, 3p, 3sb, 5, 12","2p, 2sb, 3p, 3sb, 5, 12",correct,1.0,1.0,1.0,,,,
+C · gpt-6-luna · JSON · P1,Q01,1.0,RV Gunnerus,RV Gunnerus,correct,,,,6990.0,66.0,0.000907,0.9
+C · gpt-6-luna · JSON · P2,Q01,1.0,RV Gunnerus,RV Gunnerus,correct,,,,7111.0,79.0,0.000928,1.0
+B · gpt-6-luna · OWL · P1,Q01,1.0,RV Gunnerus,RV Gunnerus,correct,,,,164047.0,57.0,0.020534,3.9
+B · gpt-6.3-astra · OWL · P1,Q01,1.0,RV Gunnerus,RV Gunnerus,correct,,,,164047.0,21.0,1.641304,8.2
+B · gpt-6-luna · OWL · P2,Q01,1.0,RV Gunnerus,RV Gunnerus,correct,,,,164168.0,86.0,0.020564,2.2
+B · gpt-6.3-astra · OWL · P2,Q01,1.0,RV Gunnerus,RV Gunnerus,correct,,,,164168.0,87.0,1.645154,4.6
+C · gpt-6-luna · JSON · P1,Q02,1.0,26,26,correct,,,,6989.0,140.0,0.000944,1.4
+C · gpt-6-luna · JSON · P2,Q02,1.0,26,26,correct,,,,7110.0,270.0,0.001024,1.8
+B · gpt-6-luna · OWL · P1,Q02,1.0,26,26,correct,,,,164046.0,96.0,0.020554,2.9
+B · gpt-6.3-astra · OWL · P1,Q02,1.0,26,26,correct,,,,164046.0,27.0,1.641534,4.2
+B · gpt-6-luna · OWL · P2,Q02,1.0,26,26,correct,,,,164167.0,214.0,0.020628,2.9
+C · gpt-6-luna · JSON · P1,Q03,1.0,14,14,correct,,,,6989.0,96.0,0.000922,1.2
+C · gpt-6-luna · JSON · P2,Q03,1.0,14,14,correct,,,,7110.0,170.0,0.000974,1.7
+B · gpt-6-luna · OWL · P1,Q03,1.0,14,14,correct,,,,164046.0,51.0,0.020531,2.1
+B · gpt-6.3-astra · OWL · P1,Q03,1.0,14,14,correct,,,,164046.0,31.0,1.641694,3.4
+B · gpt-6-luna · OWL · P2,Q03,1.0,14,14,correct,,,,164167.0,175.0,0.020608,2.4
+C · gpt-6-luna · JSON · P1,Q04,1.0,5.6,5.6,correct,,,,6991.0,52.0,0.0009,0.7
+C · gpt-6-luna · JSON · P2,Q04,1.0,5.6,5.6,correct,,,,7112.0,218.0,0.000998,1.5
+B · gpt-6-luna · OWL · P1,Q04,1.0,5.6,5.6,correct,,,,164048.0,66.0,0.020539,1.6
+B · gpt-6.3-astra · OWL · P1,Q04,1.0,5.6,5.6,correct,,,,164048.0,30.0,1.641674,3.5
+B · gpt-6-luna · OWL · P2,Q04,1.0,5.6,5.6,correct,,,,164169.0,145.0,0.020594,2.2
+C · gpt-6-luna · JSON · P1,Q05,1.0,"2p, 2sb, 3p, 3sb, 5, 12","2p, 2sb, 3p, 3sb, 5, 12",correct,1.0,1.0,1.0,6995.0,201.0,0.000975,2.1
+C · gpt-6-luna · JSON · P2,Q05,1.0,"2p, 2sb, 3p, 3sb, 5, 12","2p, 2sb, 3p, 3sb, 5, 12",correct,1.0,1.0,1.0,7116.0,382.0,0.00108,2.5
+B · gpt-6-luna · OWL · P1,Q05,1.0,"2p, 2sb, 3p, 3sb, 5, 12","2p, 2sb, 3p, 3sb, 5, 12",correct,1.0,1.0,1.0,164052.0,315.0,0.020664,3.2
+B · gpt-6.3-astra · OWL · P1,Q05,1.0,"2p, 2sb, 3p, 3sb, 5, 12","2p, 2sb, 3p, 3sb, 5, 12",correct,1.0,1.0,1.0,164052.0,175.0,1.647514,4.5
+B · gpt-6-luna · OWL · P2,Q05,1.0,"2p, 2sb, 3p, 3sb, 5, 12","2p, 2sb, 3p, 3sb, 5, 12",correct,1.0,1.0,1.0,164173.0,645.0,0.020844,5.6

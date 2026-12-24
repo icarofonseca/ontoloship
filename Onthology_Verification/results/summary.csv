@@ -1,0 +1,8 @@
+﻿,correct,graded,review,accuracy,Q05 precision,Q05 recall,Q05 F1,mean input tokens,cost USD
+A · HermiT · OWL,5,5,0,1.0,1.0,1.0,1.0,,
+B · gpt-6-luna · OWL · P1,5,5,0,1.0,1.0,1.0,1.0,164047.8,0.10282200000000001
+B · gpt-6-luna · OWL · P2,5,5,0,1.0,1.0,1.0,1.0,164168.8,0.103238
+B · gpt-6.3-astra · OWL · P1,5,5,0,1.0,1.0,1.0,1.0,164047.8,8.21372
+B · gpt-6.3-astra · OWL · P2,1,1,0,1.0,,,,164168.0,1.645154
+C · gpt-6-luna · JSON · P1,5,5,0,1.0,1.0,1.0,1.0,6990.8,0.004648
+C · gpt-6-luna · JSON · P2,5,5,0,1.0,1.0,1.0,1.0,7111.8,0.005004

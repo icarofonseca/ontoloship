@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P1",
+  "question": "Q03",
+  "repetition": 1,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: a name, a number without units, or a comma-separated list of tank numbers.\n\nQuestion:\nHow many equipment records are represented?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 0,
+  "status": "completed",
+  "response": "There are 14 equipment records.\n\nFINAL: 14",
+  "input_tokens": 6989,
+  "output_tokens": 96,
+  "cost_usd": 0.000922,
+  "seconds": 1.2
+}
