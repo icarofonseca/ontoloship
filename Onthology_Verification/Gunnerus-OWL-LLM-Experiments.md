@@ -8,7 +8,10 @@ I would, however, make one important refinement. Your experiment should investig
 
 There is also an improvement over my previous answer. This time, **I successfully executed HermiT against your actual Gunnerus ontology**, including two controlled modifications to investigate its reasoning capabilities.
 
-The LLM experiments remain to be conducted independently.
+Experiment I has been run separately; see
+[Experiment I's notebook and log](./Experiment_One/README.md).
+Experiment II is planned for [Experiment_Two](./Experiment_Two/) and has not
+yet been implemented.
 
 # 1. Research question
 
@@ -759,7 +762,13 @@ V0, V1 and V2 were executed with HermiT. V3 and V4 are proposed follow-up experi
 
 # 11. Experimental protocol for the LLMs
 
-I would begin with a single LLM model and subsequently expand the investigation to multiple model families.
+Use GPT-6 Luna for the investigation. GPT-6.3 Astra will not be used for
+further runs because its initial six calls cost over USD 10: the full OWL
+file was sent each time and none of the input tokens were cached. The six
+existing Astra responses are retained in the Experiment I results; see its
+[experiment log](./Experiment_One/README.md#experiment-log).
+
+Expansion to other model families may be considered separately, subject to cost.
 
 Use independent sessions without previous conversational context, access to the other representation or knowledge of the reference answers.
 

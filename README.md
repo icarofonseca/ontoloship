@@ -2,7 +2,6 @@
 
 ![Alt text](./figure_2.png)
 
-<<<<<<< HEAD
 ## How to build the ontology
 
 The Python script builds the ship ontology as an OWL file. It requires
@@ -63,10 +62,8 @@ corrected identifications. The source says the tank data is superseded, so the
 generated individuals should not be assumed to describe the vessel's current
 state. The output retains the core ontology IRI and is an extended copy, not a
 separate ontology to import alongside the original.
-=======
 ![Alt text](./table_6.1.png)
 
 ![Alt text](./table_6.2.png)
 
 ![Alt text](./table_7.png)
->>>>>>> 67380a76cdaa2d410a3cba48ef639e7cbf0dd6fa

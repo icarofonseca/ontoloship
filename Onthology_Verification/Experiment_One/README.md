@@ -2,7 +2,7 @@
 
 Everything is in one notebook, [experiment_1.ipynb](./experiment_1.ipynb). It runs
 **Experiment I only** (section 5 of
-[Gunnerus-OWL-LLM-Experiments.md](./Gunnerus-OWL-LLM-Experiments.md)):
+[Gunnerus-OWL-LLM-Experiments.md](../Gunnerus-OWL-LLM-Experiments.md)):
 
 | Test | Input file | Who answers |
 |---|---|---|
@@ -65,8 +65,8 @@ uv pip install owlready2==0.51 openai==2.48.0 python-dotenv pandas matplotlib no
 | 2 | Installs the packages into `.venv` |
 | 3 | Writes the key to `ontoloship\Onthology_Verification\.env` |
 
-`.env` goes next to the notebook, not in the root, because the notebook reads the
-key from its own folder.
+`.env` stays in the parent `Onthology_Verification` folder, not in the repository
+root. The notebook reads the key from that shared location.
 
 Do not put quotes around the key: they would be written into the file. `.env` is
 ignored by git. This folder is inside OneDrive, so the file is still synced there.
@@ -80,7 +80,7 @@ ignored by git. This folder is inside OneDrive, so the file is still synced ther
 
 ```bat
 .venv\Scripts\activate
-python -m notebook Onthology_Verification\experiment_1.ipynb
+python -m notebook Onthology_Verification\Experiment_One\experiment_1.ipynb
 ```
 
 Then choose **Run > Run All Cells**.
