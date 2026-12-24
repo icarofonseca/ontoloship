@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q09",
+  "repetition": 2,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only one word: yes, no or unknown.\n\nQuestion:\nIs Tank 1 a material object?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164033,
+  "status": "completed",
+  "response": "The dataset classifies Tank 1 as a `Tank`, which is a `Compartment` and a `Space`. It does not establish that Tank 1 is a `MaterialObject`, nor does it rule that out. **Unknown.**\n\nFINAL: unknown",
+  "input_tokens": 164036,
+  "output_tokens": 178,
+  "cost_usd": 0.00173,
+  "seconds": 2.9
+}

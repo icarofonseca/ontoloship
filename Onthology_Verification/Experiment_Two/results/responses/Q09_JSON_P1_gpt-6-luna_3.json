@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P1",
+  "question": "Q09",
+  "repetition": 3,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only one word: yes, no or unknown.\n\nQuestion:\nIs Tank 1 a material object?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 6976,
+  "status": "completed",
+  "response": "Yes. Tank 1 is a physical tank listed as containing technical water, with a capacity of 5.6 m³.\n\nFINAL: yes",
+  "input_tokens": 6979,
+  "output_tokens": 83,
+  "cost_usd": 0.000112,
+  "seconds": 0.9
+}

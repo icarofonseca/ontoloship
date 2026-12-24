@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q07",
+  "repetition": 3,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only one word: yes, no or unknown.\n\nQuestion:\nIs Tank 1 a compartment?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164032,
+  "status": "completed",
+  "response": "Yes. Tank is defined as a subclass of Compartment, and Tank 1 is an instance of Tank.\n\nFINAL: yes",
+  "input_tokens": 164035,
+  "output_tokens": 71,
+  "cost_usd": 0.001676,
+  "seconds": 1.2
+}
