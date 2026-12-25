@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q12",
+  "repetition": 4,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only a number, or one word: yes, no or unknown.\n\nQuestion:\nHow many named physical tank individuals are represented?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164038,
+  "status": "completed",
+  "response": "There are 19 named physical tank individuals.\n\nFINAL: 19",
+  "input_tokens": 164041,
+  "output_tokens": 104,
+  "cost_usd": 0.001693,
+  "seconds": 1.4
+}

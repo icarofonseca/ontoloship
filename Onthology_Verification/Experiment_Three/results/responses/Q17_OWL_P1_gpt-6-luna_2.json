@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q17",
+  "repetition": 2,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only a number, or one word: yes, no or unknown.\n\nQuestion:\nCan we conclude that the vessel physically contains exactly 26 tanks?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164042,
+  "status": "completed",
+  "response": "No. The metadata lists 26 tank records, but explicitly warns that some may be duplicates and says the list is superseded by a tank plan that numbers 15 tanks. So it does not establish the vessel physically contains exactly 26 tanks.\n\nFINAL: unknown",
+  "input_tokens": 164045,
+  "output_tokens": 157,
+  "cost_usd": 0.001719,
+  "seconds": 6.1
+}

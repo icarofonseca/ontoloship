@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P1",
+  "question": "Q17",
+  "repetition": 4,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only a number, or one word: yes, no or unknown.\n\nQuestion:\nCan we conclude that the vessel physically contains exactly 26 tanks?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 6985,
+  "status": "completed",
+  "response": "No. The GA-derived list contains 26 entries, but some may duplicate tanks shown in different views, and several entries are unnumbered or optional. The dataset says the tank plan supersedes this list and should be used for tank counts.\n\nFINAL: no",
+  "input_tokens": 6988,
+  "output_tokens": 141,
+  "cost_usd": 0.000141,
+  "seconds": 1.5
+}

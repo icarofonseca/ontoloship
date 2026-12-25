@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P1",
+  "question": "Q16",
+  "repetition": 5,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only a number, or one word: yes, no or unknown.\n\nQuestion:\nAre 14 physical equipment individuals instantiated in the engineering model?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 6984,
+  "status": "completed",
+  "response": "Unknown. The dataset lists 14 equipment inventory entries, but it does not say whether they are instantiated as individuals in an engineering model. Some entries also represent multiple physical items, such as the three main engines and three funnels.\n\nFINAL: unknown",
+  "input_tokens": 6987,
+  "output_tokens": 278,
+  "cost_usd": 0.000209,
+  "seconds": 2.2
+}

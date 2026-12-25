@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q16",
+  "repetition": 1,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only a number, or one word: yes, no or unknown.\n\nQuestion:\nAre 14 physical equipment individuals instantiated in the engineering model?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164041,
+  "status": "completed",
+  "response": "No. The dataset contains 14 equipment metadata records, but they are not linked to instantiated physical equipment individuals.\n\nFINAL: no",
+  "input_tokens": 164044,
+  "output_tokens": 136,
+  "cost_usd": 0.001709,
+  "seconds": 16.6
+}

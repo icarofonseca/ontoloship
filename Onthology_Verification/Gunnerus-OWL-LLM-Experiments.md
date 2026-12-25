@@ -12,6 +12,8 @@ Experiment I has been run separately; see
 [Experiment I's notebook and log](./Experiment_One/README.md).
 Experiment II has been run; see
 [Experiment II's notebook and log](./Experiment_Two/README.md).
+Experiment III has been run; see
+[Experiment III's notebook and log](./Experiment_Three/README.md).
 
 # 1. Research question
 
