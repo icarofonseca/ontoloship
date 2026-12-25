@@ -10,8 +10,8 @@ There is also an improvement over my previous answer. This time, **I successfull
 
 Experiment I has been run separately; see
 [Experiment I's notebook and log](./Experiment_One/README.md).
-Experiment II is implemented in
-[Experiment_Two](./Experiment_Two/README.md); its LLM calls are pending.
+Experiment II has been run; see
+[Experiment II's notebook and log](./Experiment_Two/README.md).
 
 # 1. Research question
 

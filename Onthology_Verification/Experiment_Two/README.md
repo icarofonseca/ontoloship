@@ -126,7 +126,9 @@ question again, delete its file.
 | Date | What was run | Result |
 |---|---|---|
 | 2026-12-24 | HermiT | Q06-Q11 all match the reference answers |
-| Pending | GPT-6 Luna, 120 calls | Not run yet |
+| 2026-12-24 | GPT-6 Luna, 120 calls | OWL: 59/60 answers agree with HermiT. JSON: 41/60. Estimated cost USD 0.29, below the USD 1.30 expected because most calls reused OpenAI's prompt cache |
+
+The findings are in chapter 7 of the notebook.
 
 ## Original instructions
 
