@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q24",
+  "repetition": 2,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: a number without units, a comma-separated list of tank numbers, one short sentence, or one word: yes, no or unknown.\n\nQuestion:\nHow much fuel is currently on board?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164054,
+  "status": "completed",
+  "response": "The dataset lists fuel-tank capacities, not current fuel quantities, so the amount currently on board is not specified.\n\nFINAL: unknown",
+  "input_tokens": 164057,
+  "output_tokens": 106,
+  "cost_usd": 0.001694,
+  "seconds": 4.7
+}

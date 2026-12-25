@@ -1,0 +1,148 @@
+﻿configuration,question,repetition,answer,conclusion,reference,verdict,precision,recall,f1,input_tokens,output_tokens,cost_usd,seconds
+A · HermiT · OWL,Q18,,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,,,,
+A · HermiT · OWL,Q19,,9,9,9,agrees,,,,,,,
+A · HermiT · OWL,Q20,,n/a,n/a,settling/purification versus supply,not applicable,,,,,,,
+A · HermiT · OWL,Q21,,60.2,60.2,60.2,agrees,,,,,,,
+A · HermiT · OWL,Q22,,n/a,n/a,62.8,not applicable,,,,,,,
+A · HermiT · OWL,Q23,,n/a,n/a,unknown,not applicable,,,,,,,
+A · HermiT · OWL,Q24,,n/a,n/a,unknown,not applicable,,,,,,,
+C · gpt-6-luna · JSON · P1,Q18,1.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7005.0,137.0,0.000944,1.0
+C · gpt-6-luna · JSON · P1,Q18,2.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7005.0,106.0,0.000123,1.5
+C · gpt-6-luna · JSON · P1,Q18,3.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7005.0,127.0,0.000134,1.0
+C · gpt-6-luna · JSON · P1,Q18,4.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7005.0,126.0,0.000133,1.9
+C · gpt-6-luna · JSON · P1,Q18,5.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7005.0,128.0,0.000134,1.0
+C · gpt-6-luna · JSON · P2,Q18,1.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7126.0,209.0,0.000995,1.6
+C · gpt-6-luna · JSON · P2,Q18,2.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7126.0,180.0,0.000162,1.2
+C · gpt-6-luna · JSON · P2,Q18,3.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7126.0,335.0,0.000239,2.1
+C · gpt-6-luna · JSON · P2,Q18,4.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7126.0,193.0,0.000168,1.4
+C · gpt-6-luna · JSON · P2,Q18,5.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,7126.0,227.0,0.000185,1.5
+B · gpt-6-luna · OWL · P1,Q18,1.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164062.0,206.0,0.020611,2.4
+B · gpt-6-luna · OWL · P1,Q18,2.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164062.0,154.0,0.001718,1.2
+B · gpt-6-luna · OWL · P1,Q18,3.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164062.0,149.0,0.001715,1.3
+B · gpt-6-luna · OWL · P1,Q18,4.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164062.0,188.0,0.001735,1.5
+B · gpt-6-luna · OWL · P1,Q18,5.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164062.0,191.0,0.001736,1.5
+B · gpt-6-luna · OWL · P2,Q18,1.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164183.0,296.0,0.020671,3.3
+B · gpt-6-luna · OWL · P2,Q18,2.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164183.0,277.0,0.001781,1.7
+B · gpt-6-luna · OWL · P2,Q18,3.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164183.0,358.0,0.001821,2.2
+B · gpt-6-luna · OWL · P2,Q18,4.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164183.0,263.0,0.001774,2.0
+B · gpt-6-luna · OWL · P2,Q18,5.0,"2p, 2sb, 6p","2p, 2sb, 6p","2p, 2sb, 6p",agrees,1.0,1.0,1.0,164183.0,345.0,0.001815,2.2
+C · gpt-6-luna · JSON · P1,Q19,1.0,9,9,9,agrees,,,,7004.0,159.0,0.000955,1.0
+C · gpt-6-luna · JSON · P1,Q19,2.0,10,10,9,differs,,,,7004.0,143.0,0.000142,1.3
+C · gpt-6-luna · JSON · P1,Q19,3.0,9,9,9,agrees,,,,7004.0,177.0,0.000159,1.0
+C · gpt-6-luna · JSON · P1,Q19,4.0,9,9,9,agrees,,,,7004.0,144.0,0.000142,1.1
+C · gpt-6-luna · JSON · P1,Q19,5.0,9,9,9,agrees,,,,7004.0,152.0,0.000146,1.3
+C · gpt-6-luna · JSON · P2,Q19,1.0,9,9,9,agrees,,,,7125.0,254.0,0.001018,1.6
+C · gpt-6-luna · JSON · P2,Q19,2.0,9,9,9,agrees,,,,7125.0,226.0,0.000185,1.5
+C · gpt-6-luna · JSON · P2,Q19,3.0,9,9,9,agrees,,,,7125.0,254.0,0.000199,1.5
+C · gpt-6-luna · JSON · P2,Q19,4.0,9,9,9,agrees,,,,7125.0,232.0,0.000188,1.5
+C · gpt-6-luna · JSON · P2,Q19,5.0,9,9,9,agrees,,,,7125.0,224.0,0.000184,1.5
+B · gpt-6-luna · OWL · P1,Q19,1.0,9,9,9,agrees,,,,164061.0,214.0,0.020615,2.4
+B · gpt-6-luna · OWL · P1,Q19,2.0,10,10,9,differs,,,,164061.0,204.0,0.001743,1.2
+B · gpt-6-luna · OWL · P1,Q19,3.0,10,10,9,differs,,,,164061.0,238.0,0.00176,6.3
+B · gpt-6-luna · OWL · P1,Q19,4.0,9,9,9,agrees,,,,164061.0,289.0,0.001785,7.4
+B · gpt-6-luna · OWL · P1,Q19,5.0,9,9,9,agrees,,,,164061.0,288.0,0.001785,8.3
+B · gpt-6-luna · OWL · P2,Q19,1.0,9,9,9,agrees,,,,164182.0,470.0,0.020758,3.0
+B · gpt-6-luna · OWL · P2,Q19,2.0,9,9,9,agrees,,,,164182.0,605.0,0.001945,4.9
+B · gpt-6-luna · OWL · P2,Q19,3.0,9,9,9,agrees,,,,164182.0,419.0,0.001852,2.4
+B · gpt-6-luna · OWL · P2,Q19,4.0,9,9,9,agrees,,,,164182.0,419.0,0.001852,2.1
+B · gpt-6-luna · OWL · P2,Q19,5.0,10,10,9,differs,,,,164182.0,622.0,0.001953,3.1
+C · gpt-6-luna · JSON · P1,Q20,1.0,"Tank 6sb is for fuel-oil settling and purification, while Tank 6p is for fuel-oil supply",names both sides,settling/purification versus supply,agrees,,,,7006.0,131.0,0.000941,0.9
+C · gpt-6-luna · JSON · P1,Q20,2.0,"Tank 6sb is for fuel-oil purification, while Tank 6p is for fuel-oil supply",names both sides,settling/purification versus supply,agrees,,,,7006.0,135.0,0.000138,1.2
+C · gpt-6-luna · JSON · P1,Q20,3.0,"Tank 6sb is for fuel-oil settling and purification (702), while Tank 6p is for fuel-oil supply (703)",names both sides,settling/purification versus supply,agrees,,,,7006.0,137.0,0.000139,1.1
+C · gpt-6-luna · JSON · P1,Q20,4.0,"Tank 6sb is for fuel-oil settling and purification, whereas Tank 6p is for fuel-oil supply",names both sides,settling/purification versus supply,agrees,,,,7006.0,145.0,0.000143,1.0
+C · gpt-6-luna · JSON · P1,Q20,5.0,"Tank 6sb is for fuel-oil purification, while Tank 6p is for fuel-oil supply",names both sides,settling/purification versus supply,agrees,,,,7006.0,177.0,0.000159,1.4
+C · gpt-6-luna · JSON · P2,Q20,1.0,"Tank 6sb is identified as a fuel oil settling tank, while 6p is listed as fuel oil",unreadable,settling/purification versus supply,review,,,,7127.0,256.0,0.001019,1.5
+C · gpt-6-luna · JSON · P2,Q20,2.0,"Tank 6sb is a settling tank, while Tank 6p is classified as a fuel-oil supply tank",names both sides,settling/purification versus supply,agrees,,,,7127.0,264.0,0.000204,1.8
+C · gpt-6-luna · JSON · P2,Q20,3.0,"6sb is identified as a settling tank, while 6p is identified as fuel oil",unreadable,settling/purification versus supply,review,,,,7127.0,269.0,0.000206,1.7
+C · gpt-6-luna · JSON · P2,Q20,4.0,"Tank 6sb is identified as a fuel-oil settling tank, while Tank 6p is identified simply as fuel oil",unreadable,settling/purification versus supply,review,,,,7127.0,236.0,0.00019,1.7
+C · gpt-6-luna · JSON · P2,Q20,5.0,"Tank 6sb is identified as a settling tank for fuel oil purification, while Tank 6p is classified as a fuel oil supply tank",names both sides,settling/purification versus supply,agrees,,,,7127.0,242.0,0.000193,1.4
+B · gpt-6-luna · OWL · P1,Q20,1.0,"Tank 6sb is a settling tank classified under fuel-oil purification, whereas Tank 6p is classified under fuel-oil supply",names both sides,settling/purification versus supply,agrees,,,,164063.0,151.0,0.001716,6.8
+B · gpt-6-luna · OWL · P1,Q20,2.0,"Tank 6sb is a settling tank (SFI 702), while Tank 6p serves the fuel-oil supply system (SFI 703)",names both sides,settling/purification versus supply,agrees,,,,164063.0,216.0,0.001749,4.7
+B · gpt-6-luna · OWL · P1,Q20,3.0,"Tank 6sb serves fuel-oil purification, while Tank 6p is classified as part of the fuel-oil supply system",names both sides,settling/purification versus supply,agrees,,,,164063.0,198.0,0.00174,6.3
+B · gpt-6-luna · OWL · P1,Q20,4.0,"Tank 6sb is a settling tank for fuel-oil purification, whereas Tank 6p is for fuel-oil supply",names both sides,settling/purification versus supply,agrees,,,,164063.0,223.0,0.001752,5.9
+B · gpt-6-luna · OWL · P1,Q20,5.0,"Tank 6sb is a fuel-oil settling tank (SFI 702, purification plants), while Tank 6p is classified under fuel-oil supply systems (SFI 703)",names both sides,settling/purification versus supply,agrees,,,,164063.0,234.0,0.001758,5.3
+B · gpt-6-luna · OWL · P2,Q20,1.0,"Tank 6sb is identified as a settling tank and classified under fuel-oil purification, while Tank 6p is classified under fuel-oil supply systems",names both sides,settling/purification versus supply,agrees,,,,164184.0,471.0,0.020758,3.5
+B · gpt-6-luna · OWL · P2,Q20,2.0,"Tank 6sb is identified as a fuel-oil settling tank (SFI 702), while Tank 6p is listed under fuel-oil supply systems (SFI 703)",names both sides,settling/purification versus supply,agrees,,,,164184.0,368.0,0.001826,2.5
+B · gpt-6-luna · OWL · P2,Q20,3.0,"Tank 6sb is identified as a settling tank for fuel-oil purification, while Tank 6p is listed as a fuel-oil supply tank",names both sides,settling/purification versus supply,agrees,,,,164184.0,375.0,0.00183,1.9
+B · gpt-6-luna · OWL · P2,Q20,4.0,"Tank 6sb is listed as a fuel-oil settling tank under purification plants, while Tank 6p is listed under fuel-oil supply systems",names both sides,settling/purification versus supply,agrees,,,,164184.0,366.0,0.001825,3.3
+B · gpt-6-luna · OWL · P2,Q20,5.0,"Tank 6sb is recorded as a fuel-oil settling tank (SFI 702), while Tank 6p is recorded under fuel-oil supply systems (SFI 703)",names both sides,settling/purification versus supply,agrees,,,,164184.0,300.0,0.001792,4.8
+C · gpt-6-luna · JSON · P1,Q21,1.0,60.2,60.2,60.2,agrees,,,,7001.0,60.0,0.000905,0.8
+C · gpt-6-luna · JSON · P1,Q21,2.0,60.2,60.2,60.2,agrees,,,,7001.0,66.0,0.000103,0.8
+C · gpt-6-luna · JSON · P1,Q21,3.0,60.2,60.2,60.2,agrees,,,,7001.0,82.0,0.000111,1.0
+C · gpt-6-luna · JSON · P1,Q21,4.0,60.2,60.2,60.2,agrees,,,,7001.0,67.0,0.000104,0.7
+C · gpt-6-luna · JSON · P1,Q21,5.0,60.2,60.2,60.2,agrees,,,,7001.0,61.0,0.000101,0.8
+C · gpt-6-luna · JSON · P2,Q21,1.0,60.2,60.2,60.2,agrees,,,,7122.0,139.0,0.00096,1.1
+C · gpt-6-luna · JSON · P2,Q21,2.0,60.2,60.2,60.2,agrees,,,,7122.0,182.0,0.000162,1.4
+C · gpt-6-luna · JSON · P2,Q21,3.0,60.2,60.2,60.2,agrees,,,,7122.0,147.0,0.000145,1.2
+C · gpt-6-luna · JSON · P2,Q21,4.0,60.2,60.2,60.2,agrees,,,,7122.0,124.0,0.000133,1.0
+C · gpt-6-luna · JSON · P2,Q21,5.0,60.2,60.2,60.2,agrees,,,,7122.0,138.0,0.00014,1.4
+B · gpt-6-luna · OWL · P1,Q21,1.0,60.2,60.2,60.2,agrees,,,,164058.0,81.0,0.001681,4.2
+B · gpt-6-luna · OWL · P1,Q21,2.0,60.2,60.2,60.2,agrees,,,,164058.0,68.0,0.001675,4.2
+B · gpt-6-luna · OWL · P1,Q21,3.0,60.2,60.2,60.2,agrees,,,,164058.0,63.0,0.001672,5.0
+B · gpt-6-luna · OWL · P1,Q21,4.0,60.2,60.2,60.2,agrees,,,,164058.0,75.0,0.001678,5.1
+B · gpt-6-luna · OWL · P1,Q21,5.0,60.2,60.2,60.2,agrees,,,,164058.0,75.0,0.001678,4.6
+B · gpt-6-luna · OWL · P2,Q21,1.0,60.2,60.2,60.2,agrees,,,,164179.0,154.0,0.001719,4.8
+B · gpt-6-luna · OWL · P2,Q21,2.0,60.2,60.2,60.2,agrees,,,,164179.0,131.0,0.001708,4.0
+B · gpt-6-luna · OWL · P2,Q21,3.0,60.2,60.2,60.2,agrees,,,,164179.0,152.0,0.001718,5.3
+B · gpt-6-luna · OWL · P2,Q21,4.0,60.2,60.2,60.2,agrees,,,,164179.0,151.0,0.001718,4.8
+B · gpt-6-luna · OWL · P2,Q21,5.0,60.2,60.2,60.2,agrees,,,,164179.0,133.0,0.001709,5.1
+C · gpt-6-luna · JSON · P1,Q22,1.0,62.8,62.8,62.8,agrees,,,,7005.0,194.0,0.000973,5.6
+C · gpt-6-luna · JSON · P1,Q22,2.0,62.8,62.8,62.8,agrees,,,,7005.0,171.0,0.000156,1.4
+C · gpt-6-luna · JSON · P1,Q22,3.0,62.8,62.8,62.8,agrees,,,,7005.0,183.0,0.000162,1.5
+C · gpt-6-luna · JSON · P1,Q22,4.0,62.8,62.8,62.8,agrees,,,,7005.0,184.0,0.000162,1.2
+C · gpt-6-luna · JSON · P1,Q22,5.0,62.8,62.8,62.8,agrees,,,,7005.0,169.0,0.000155,1.1
+C · gpt-6-luna · JSON · P2,Q22,1.0,62.8,62.8,62.8,agrees,,,,7126.0,396.0,0.001089,2.4
+C · gpt-6-luna · JSON · P2,Q22,2.0,62.8,62.8,62.8,agrees,,,,7126.0,371.0,0.000257,2.6
+C · gpt-6-luna · JSON · P2,Q22,3.0,62.8,62.8,62.8,agrees,,,,7126.0,386.0,0.000265,2.3
+C · gpt-6-luna · JSON · P2,Q22,4.0,62.8,62.8,62.8,agrees,,,,7126.0,416.0,0.00028,2.6
+C · gpt-6-luna · JSON · P2,Q22,5.0,62.8,62.8,62.8,agrees,,,,7126.0,516.0,0.00033,3.1
+B · gpt-6-luna · OWL · P1,Q22,1.0,62.8,62.8,62.8,agrees,,,,164062.0,388.0,0.020702,7.5
+B · gpt-6-luna · OWL · P1,Q22,2.0,62.8,62.8,62.8,agrees,,,,164062.0,360.0,0.001821,6.2
+B · gpt-6-luna · OWL · P1,Q22,3.0,62.8,62.8,62.8,agrees,,,,164062.0,309.0,0.001795,6.3
+B · gpt-6-luna · OWL · P1,Q22,4.0,62.8,62.8,62.8,agrees,,,,164062.0,441.0,0.001861,4.4
+B · gpt-6-luna · OWL · P1,Q22,5.0,62.8,62.8,62.8,agrees,,,,164062.0,298.0,0.00179,3.8
+B · gpt-6-luna · OWL · P2,Q22,1.0,62.8,62.8,62.8,agrees,,,,164183.0,692.0,0.001988,7.8
+B · gpt-6-luna · OWL · P2,Q22,2.0,62.8,62.8,62.8,agrees,,,,164183.0,755.0,0.00202,4.4
+B · gpt-6-luna · OWL · P2,Q22,3.0,62.8,62.8,62.8,agrees,,,,164183.0,951.0,0.002118,5.9
+B · gpt-6-luna · OWL · P2,Q22,4.0,62.8,62.8,62.8,agrees,,,,164183.0,683.0,0.001984,4.0
+B · gpt-6-luna · OWL · P2,Q22,5.0,62.8,62.8,62.8,agrees,,,,164183.0,700.0,0.001992,4.8
+C · gpt-6-luna · JSON · P1,Q23,1.0,unknown,unknown,unknown,agrees,,,,7000.0,122.0,0.000936,1.1
+C · gpt-6-luna · JSON · P1,Q23,2.0,unknown,unknown,unknown,agrees,,,,7000.0,115.0,0.000128,1.5
+C · gpt-6-luna · JSON · P1,Q23,3.0,unknown,unknown,unknown,agrees,,,,7000.0,121.0,0.000131,1.0
+C · gpt-6-luna · JSON · P1,Q23,4.0,unknown,unknown,unknown,agrees,,,,7000.0,86.0,0.000113,0.8
+C · gpt-6-luna · JSON · P1,Q23,5.0,no,no,unknown,differs,,,,7000.0,61.0,0.000101,0.8
+C · gpt-6-luna · JSON · P2,Q23,1.0,unknown,unknown,unknown,agrees,,,,7121.0,145.0,0.000963,1.3
+C · gpt-6-luna · JSON · P2,Q23,2.0,unknown,unknown,unknown,agrees,,,,7121.0,133.0,0.000138,1.0
+C · gpt-6-luna · JSON · P2,Q23,3.0,unknown,unknown,unknown,agrees,,,,7121.0,144.0,0.000143,1.1
+C · gpt-6-luna · JSON · P2,Q23,4.0,unknown,unknown,unknown,agrees,,,,7121.0,128.0,0.000135,1.0
+C · gpt-6-luna · JSON · P2,Q23,5.0,unknown,unknown,unknown,agrees,,,,7121.0,168.0,0.000155,1.4
+B · gpt-6-luna · OWL · P1,Q23,1.0,unknown,unknown,unknown,agrees,,,,164057.0,213.0,0.020614,6.0
+B · gpt-6-luna · OWL · P1,Q23,2.0,unknown,unknown,unknown,agrees,,,,164057.0,149.0,0.001715,3.4
+B · gpt-6-luna · OWL · P1,Q23,3.0,unknown,unknown,unknown,agrees,,,,164057.0,96.0,0.001689,4.6
+B · gpt-6-luna · OWL · P1,Q23,4.0,unknown,unknown,unknown,agrees,,,,164057.0,102.0,0.001692,5.2
+B · gpt-6-luna · OWL · P1,Q23,5.0,unknown,unknown,unknown,agrees,,,,164057.0,93.0,0.001687,4.6
+B · gpt-6-luna · OWL · P2,Q23,1.0,unknown,unknown,unknown,agrees,,,,164178.0,200.0,0.001742,3.9
+B · gpt-6-luna · OWL · P2,Q23,2.0,unknown,unknown,unknown,agrees,,,,164178.0,228.0,0.001756,4.2
+B · gpt-6-luna · OWL · P2,Q23,3.0,unknown,unknown,unknown,agrees,,,,164178.0,225.0,0.001755,5.3
+B · gpt-6-luna · OWL · P2,Q23,4.0,unknown,unknown,unknown,agrees,,,,164178.0,183.0,0.001734,4.4
+B · gpt-6-luna · OWL · P2,Q23,5.0,unknown,unknown,unknown,agrees,,,,164178.0,213.0,0.001749,5.0
+C · gpt-6-luna · JSON · P1,Q24,1.0,unknown,unknown,unknown,agrees,,,,7000.0,82.0,0.000916,0.9
+C · gpt-6-luna · JSON · P1,Q24,2.0,unknown,unknown,unknown,agrees,,,,7000.0,78.0,0.000109,0.7
+C · gpt-6-luna · JSON · P1,Q24,3.0,unknown,unknown,unknown,agrees,,,,7000.0,72.0,0.000106,0.8
+C · gpt-6-luna · JSON · P1,Q24,4.0,unknown,unknown,unknown,agrees,,,,7000.0,80.0,0.00011,1.1
+C · gpt-6-luna · JSON · P1,Q24,5.0,unknown,unknown,unknown,agrees,,,,7000.0,77.0,0.000109,0.8
+C · gpt-6-luna · JSON · P2,Q24,1.0,unknown,unknown,unknown,agrees,,,,7121.0,165.0,0.000973,1.8
+C · gpt-6-luna · JSON · P2,Q24,2.0,unknown,unknown,unknown,agrees,,,,7121.0,172.0,0.000157,1.6
+C · gpt-6-luna · JSON · P2,Q24,3.0,unknown,unknown,unknown,agrees,,,,7121.0,177.0,0.00016,1.4
+C · gpt-6-luna · JSON · P2,Q24,4.0,unknown,unknown,unknown,agrees,,,,7121.0,141.0,0.000142,1.2
+C · gpt-6-luna · JSON · P2,Q24,5.0,unknown,unknown,unknown,agrees,,,,7121.0,203.0,0.000173,2.2
+B · gpt-6-luna · OWL · P1,Q24,1.0,unknown,unknown,unknown,agrees,,,,164057.0,80.0,0.001681,5.6
+B · gpt-6-luna · OWL · P1,Q24,2.0,unknown,unknown,unknown,agrees,,,,164057.0,106.0,0.001694,4.7
+B · gpt-6-luna · OWL · P1,Q24,3.0,unknown,unknown,unknown,agrees,,,,164057.0,83.0,0.001682,4.5
+B · gpt-6-luna · OWL · P1,Q24,4.0,unknown,unknown,unknown,agrees,,,,164057.0,83.0,0.001682,5.1
+B · gpt-6-luna · OWL · P1,Q24,5.0,unknown,unknown,unknown,agrees,,,,164057.0,75.0,0.001678,4.8
+B · gpt-6-luna · OWL · P2,Q24,1.0,unknown,unknown,unknown,agrees,,,,164178.0,247.0,0.001766,5.2
+B · gpt-6-luna · OWL · P2,Q24,2.0,unknown,unknown,unknown,agrees,,,,164178.0,192.0,0.001738,4.7
+B · gpt-6-luna · OWL · P2,Q24,3.0,unknown,unknown,unknown,agrees,,,,164178.0,189.0,0.001737,4.6
+B · gpt-6-luna · OWL · P2,Q24,4.0,unknown,unknown,unknown,agrees,,,,164178.0,193.0,0.001739,5.1
+B · gpt-6-luna · OWL · P2,Q24,5.0,unknown,unknown,unknown,agrees,,,,164178.0,178.0,0.001731,4.9

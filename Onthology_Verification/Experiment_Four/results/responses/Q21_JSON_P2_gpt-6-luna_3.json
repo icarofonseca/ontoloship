@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P2",
+  "question": "Q21",
+  "repetition": 3,
+  "instructions": "You are evaluating engineering information concerning\nthe research vessel RV Gunnerus.\n\nUse exclusively the supplied engineering dataset.\n\nAnswer the question according to the information and\nrelationships established in the supplied dataset.\n\nDistinguish between information that is explicitly\nstated, logically inferred, contradicted or unknown.\n\nDo not treat missing information as evidence of a\nnegative conclusion.\n\nDo not introduce external engineering assumptions\nas established facts.\n\nWhen the supplied information does not support a\nunique conclusion, state this explicitly.\n\nReturn your response using the following structure:\n\nAnswer:\nEvidence:\nInference or calculation:\nLimitations:\nClassification: Explicit / Inferred /\n                Contradicted / Unknown\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: a number without units, a comma-separated list of tank numbers, one short sentence, or one word: yes, no or unknown.\n\nQuestion:\nWhat is the reported total fuel oil capacity?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 7119,
+  "status": "completed",
+  "response": "Answer: The reported total fuel oil capacity is 60.2 m³.\n\nEvidence: The dataset’s capacities table states `\"fuel_oil_total_m3\": 60.2`, sourced from the title block CAPACITIES table.\n\nInference or calculation: None; this is explicitly reported.\n\nLimitations: The dataset notes that the title-block capacities are rounded aggregate values and that the itemised tank list does not sum exactly to them.\n\nClassification: Explicit\n\nFINAL: 60.2",
+  "input_tokens": 7122,
+  "output_tokens": 147,
+  "cost_usd": 0.000145,
+  "seconds": 1.2
+}

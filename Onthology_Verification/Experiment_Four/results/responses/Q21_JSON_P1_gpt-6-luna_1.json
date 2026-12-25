@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P1",
+  "question": "Q21",
+  "repetition": 1,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: a number without units, a comma-separated list of tank numbers, one short sentence, or one word: yes, no or unknown.\n\nQuestion:\nWhat is the reported total fuel oil capacity?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 0,
+  "status": "completed",
+  "response": "The reported total fuel oil capacity is 60.2 m³.\nFINAL: 60.2",
+  "input_tokens": 7001,
+  "output_tokens": 60,
+  "cost_usd": 0.000905,
+  "seconds": 0.8
+}

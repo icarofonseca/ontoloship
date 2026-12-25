@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q20",
+  "repetition": 2,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: a number without units, a comma-separated list of tank numbers, one short sentence, or one word: yes, no or unknown.\n\nQuestion:\nWhy is Tank 6sb classified differently from Tank 6p?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164060,
+  "status": "completed",
+  "response": "Tank 6sb is a fuel-oil settling tank, so it falls under SFI 702 for fuel-oil purification; Tank 6p is a fuel-oil tank for supply systems, classified under SFI 703.\n\nFINAL: Tank 6sb is a settling tank (SFI 702), while Tank 6p serves the fuel-oil supply system (SFI 703).",
+  "input_tokens": 164063,
+  "output_tokens": 216,
+  "cost_usd": 0.001749,
+  "seconds": 4.7
+}

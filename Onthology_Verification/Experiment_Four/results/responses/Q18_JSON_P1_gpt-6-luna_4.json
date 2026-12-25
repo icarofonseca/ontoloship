@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P1",
+  "question": "Q18",
+  "repetition": 4,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: a number without units, a comma-separated list of tank numbers, one short sentence, or one word: yes, no or unknown.\n\nQuestion:\nWhich tank records have exactly `Fuel oil` as their content?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 7002,
+  "status": "completed",
+  "response": "The tank records with exactly `Fuel oil` as their content are 2p, 2sb, and 6p.\n\nFINAL: 2p, 2sb, 6p",
+  "input_tokens": 7005,
+  "output_tokens": 126,
+  "cost_usd": 0.000133,
+  "seconds": 1.9
+}
