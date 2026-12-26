@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q25",
+  "repetition": 1,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a document, one short phrase, or one word: yes, no or unknown.\n\nQuestion:\nWhich document should be consulted for the more authoritative tank information according to the metadata?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 0,
+  "status": "completed",
+  "response": "The metadata says the tank array is superseded by the Polarkonsult tank plan; consult **polarkonsult/Tank Plan Rev1.pdf**.\n\nFINAL: polarkonsult/Tank Plan Rev1.pdf",
+  "input_tokens": 164058,
+  "output_tokens": 88,
+  "cost_usd": 0.020551,
+  "seconds": 4.3
+}

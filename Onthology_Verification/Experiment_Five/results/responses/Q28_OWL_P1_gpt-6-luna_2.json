@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "OWL",
+  "prompt": "P1",
+  "question": "Q28",
+  "repetition": 2,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a document, one short phrase, or one word: yes, no or unknown.\n\nQuestion:\nCan the General Arrangement tank list alone establish the actual tank configuration?",
+  "input_file": "gunnerus.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "615a1940f927a685de3421154a83d2e0c38a12ee4b32b3aaa97e48a56c89e5e7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164052,
+  "status": "completed",
+  "response": "No. The General Arrangement list notes that some tanks may be duplicates and cannot be fully reconciled; it directs users to the superseding tank plan for tank data.\n\nFINAL: no",
+  "input_tokens": 164055,
+  "output_tokens": 98,
+  "cost_usd": 0.00169,
+  "seconds": 4.1
+}

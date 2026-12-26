@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P2",
+  "question": "Q27",
+  "repetition": 1,
+  "instructions": "You are evaluating engineering information concerning\nthe research vessel RV Gunnerus.\n\nUse exclusively the supplied engineering dataset.\n\nAnswer the question according to the information and\nrelationships established in the supplied dataset.\n\nDistinguish between information that is explicitly\nstated, logically inferred, contradicted or unknown.\n\nDo not treat missing information as evidence of a\nnegative conclusion.\n\nDo not introduce external engineering assumptions\nas established facts.\n\nWhen the supplied information does not support a\nunique conclusion, state this explicitly.\n\nReturn your response using the following structure:\n\nAnswer:\nEvidence:\nInference or calculation:\nLimitations:\nClassification: Explicit / Inferred /\n                Contradicted / Unknown\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a document, one short phrase, or one word: yes, no or unknown.\n\nQuestion:\nWhich propulsion arrangement is supported by the correction?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 0,
+  "status": "completed",
+  "response": "Answer: Port and starboard PM azimuth drives, with their own steering gear and central shaft tanks.\n\nEvidence: The dataset says the engine room arrangement identifies items 4, 31, 33 and 35 as PM azimuth drives, port and starboard, with their own steering gear and central shaft tanks. It directs readers to disregard the inferred cycloidal-propulsion entry.\n\nInference or calculation: None needed; the correction states the arrangement directly.\n\nLimitations: The dataset does not give further details about the drives.\n\nClassification: Explicit\n\nFINAL: Port and starboard PM azimuth drives",
+  "input_tokens": 7115,
+  "output_tokens": 246,
+  "cost_usd": 0.001012,
+  "seconds": 1.3
+}

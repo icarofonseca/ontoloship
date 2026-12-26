@@ -1,0 +1,6 @@
+﻿,agrees,graded,review,agreement,reason found,mean input tokens,cost USD,repeatability
+A · HermiT · OWL,1,1,0,1.0,,,,
+B · gpt-6-luna · OWL · P1,25,25,0,1.0,15.0,164055.2,0.09875300000000001,1.0
+B · gpt-6-luna · OWL · P2,25,25,0,1.0,15.0,164176.2,0.120063,1.0
+C · gpt-6-luna · JSON · P1,25,25,0,1.0,14.0,6998.2,0.006759,1.0
+C · gpt-6-luna · JSON · P2,25,25,0,1.0,15.0,7119.2,0.008937999999999998,1.0

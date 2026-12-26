@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P1",
+  "question": "Q27",
+  "repetition": 1,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a document, one short phrase, or one word: yes, no or unknown.\n\nQuestion:\nWhich propulsion arrangement is supported by the correction?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 0,
+  "status": "completed",
+  "response": "PM azimuth drives, port and starboard\nFINAL: PM azimuth drives, port and starboard",
+  "input_tokens": 6994,
+  "output_tokens": 82,
+  "cost_usd": 0.000915,
+  "seconds": 1.0
+}

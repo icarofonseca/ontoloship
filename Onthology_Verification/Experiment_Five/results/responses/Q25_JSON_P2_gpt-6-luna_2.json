@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "representation": "JSON",
+  "prompt": "P2",
+  "question": "Q25",
+  "repetition": 2,
+  "instructions": "You are evaluating engineering information concerning\nthe research vessel RV Gunnerus.\n\nUse exclusively the supplied engineering dataset.\n\nAnswer the question according to the information and\nrelationships established in the supplied dataset.\n\nDistinguish between information that is explicitly\nstated, logically inferred, contradicted or unknown.\n\nDo not treat missing information as evidence of a\nnegative conclusion.\n\nDo not introduce external engineering assumptions\nas established facts.\n\nWhen the supplied information does not support a\nunique conclusion, state this explicitly.\n\nReturn your response using the following structure:\n\nAnswer:\nEvidence:\nInference or calculation:\nLimitations:\nClassification: Explicit / Inferred /\n                Contradicted / Unknown\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a document, one short phrase, or one word: yes, no or unknown.\n\nQuestion:\nWhich document should be consulted for the more authoritative tank information according to the metadata?",
+  "input_file": "gunnerus_metadata.json",
+  "reasoning_effort": "medium",
+  "input_sha256": "5af054da82a542991f44934813710df6cd6b9c200ba9df2fdfaa43d325fe19ba",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 7119,
+  "status": "completed",
+  "response": "Answer: **polarkonsult/Tank Plan Rev1.pdf**\n\nEvidence: The metadata states that the GA tank list is superseded by the polarkonsult tank plan, which numbers every tank and gives frame range, net volume, mass per fluid type, and totals.\n\nInference or calculation: The tank plan is identified as the more authoritative source for tank information.\n\nLimitations: This answer follows the supplied metadata; the tank plan’s contents are not provided here.\n\nClassification: Explicit\n\nFINAL: polarkonsult/Tank Plan Rev1.pdf",
+  "input_tokens": 7122,
+  "output_tokens": 157,
+  "cost_usd": 0.00015,
+  "seconds": 1.1
+}
