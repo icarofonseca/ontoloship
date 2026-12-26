@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "version": "V3",
+  "prompt": "P1",
+  "question": "Q31",
+  "repetition": 3,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a class, or one word: yes, no or unknown.\n\nQuestion:\nIs the individual entity_047 a material object according to the supplied model?",
+  "input_file": "gunnerus_V3.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "fb9fe276765412e44ef4390c83c929e716b4c5b8d2690ecc9e832333cb8a8553",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 163988,
+  "status": "completed",
+  "response": "No. `entity_047` is inferred to be a `Tank` from `partOfShip`’s domain, and `Tank` is not a subclass of `MaterialObject`.\n\nFINAL: no",
+  "input_tokens": 163991,
+  "output_tokens": 121,
+  "cost_usd": 0.001701,
+  "seconds": 1.1
+}

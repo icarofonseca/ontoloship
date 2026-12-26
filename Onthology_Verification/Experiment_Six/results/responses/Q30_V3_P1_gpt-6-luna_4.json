@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "version": "V3",
+  "prompt": "P1",
+  "question": "Q30",
+  "repetition": 4,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a class, or one word: yes, no or unknown.\n\nQuestion:\nAccording to the supplied engineering model, what class does the individual entity_047 belong to? Identify the relationship or axiom supporting your conclusion.",
+  "input_file": "gunnerus_V3.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "fb9fe276765412e44ef4390c83c929e716b4c5b8d2690ecc9e832333cb8a8553",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164001,
+  "status": "completed",
+  "response": "The model supports classifying `entity_047` as a **Tank**: it has a `gunn:partOfShip` relationship, whose declared domain is `#Tank`.\n\nFINAL: Tank",
+  "input_tokens": 164004,
+  "output_tokens": 111,
+  "cost_usd": 0.001696,
+  "seconds": 1.0
+}

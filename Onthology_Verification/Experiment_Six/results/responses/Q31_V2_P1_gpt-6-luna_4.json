@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "version": "V2",
+  "prompt": "P1",
+  "question": "Q31",
+  "repetition": 4,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a class, or one word: yes, no or unknown.\n\nQuestion:\nIs the individual tank_001 a material object according to the supplied model?",
+  "input_file": "gunnerus_V2.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "28dbf7ac9ee8c2d8d3d7922c7591627bd0eef4e09709ef7ecedf003f8054c5b7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164094,
+  "status": "completed",
+  "response": "No. `tank_001` is a `Tank`, which is a `Space` and therefore is not a `MaterialObject` according to the model.\n\nFINAL: no",
+  "input_tokens": 164097,
+  "output_tokens": 87,
+  "cost_usd": 0.001685,
+  "seconds": 38.8
+}

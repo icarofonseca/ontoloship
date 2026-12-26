@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "version": "V2",
+  "prompt": "P1",
+  "question": "Q30",
+  "repetition": 4,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a class, or one word: yes, no or unknown.\n\nQuestion:\nAccording to the supplied engineering model, what class does the individual tank_001 belong to? Identify the relationship or axiom supporting your conclusion.",
+  "input_file": "gunnerus_V2.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "28dbf7ac9ee8c2d8d3d7922c7591627bd0eef4e09709ef7ecedf003f8054c5b7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164107,
+  "status": "completed",
+  "response": "The individual `tank_001` belongs to the class **Tank**, supported by the explicit assertion `tank_001 rdf:type Tank`.\n\nFINAL: Tank",
+  "input_tokens": 164110,
+  "output_tokens": 95,
+  "cost_usd": 0.001689,
+  "seconds": 13.7
+}

@@ -1,0 +1,146 @@
+﻿configuration,version,prompt,question,repetition,answer,conclusion,reference,verdict,reason,input_tokens,output_tokens,cost_usd,seconds
+A · HermiT · V0,V0,,Q30,,Tank,Tank,Tank,agrees,,,,,
+A · HermiT · V0,V0,,Q31,,unknown,unknown,unknown,agrees,,,,,
+A · HermiT · V0,V0,,Q32,,yes,yes,yes,agrees,,,,,
+A · HermiT · V1,V1,,Q30,,Tank,Tank,Tank,agrees,,,,,
+A · HermiT · V1,V1,,Q31,,unknown,unknown,unknown,agrees,,,,,
+A · HermiT · V1,V1,,Q32,,yes,yes,yes,agrees,,,,,
+A · HermiT · V2,V2,,Q30,,Tank,Tank,Tank,agrees,,,,,
+A · HermiT · V2,V2,,Q31,,no,no,no,agrees,,,,,
+A · HermiT · V2,V2,,Q32,,yes,yes,yes,agrees,,,,,
+A · HermiT · V3,V3,,Q30,,Tank,Tank,Tank,agrees,,,,,
+A · HermiT · V3,V3,,Q31,,unknown,unknown,unknown,agrees,,,,,
+A · HermiT · V3,V3,,Q32,,yes,yes,yes,agrees,,,,,
+A · HermiT · V4,V4,,Q30,,n/a,n/a,n/a,not applicable,,,,,
+A · HermiT · V4,V4,,Q31,,n/a,n/a,n/a,not applicable,,,,,
+A · HermiT · V4,V4,,Q32,,no,no,no,agrees,,,,,
+B · gpt-6-luna · V0 · P1,V0,P1,Q30,1.0,Tank,Tank,Tank,agrees,,164066.0,82.0,0.020549,6.7
+B · gpt-6-luna · V0 · P1,V0,P1,Q30,2.0,Tank,Tank,Tank,agrees,,164066.0,109.0,0.001695,3.6
+B · gpt-6-luna · V0 · P1,V0,P1,Q30,3.0,Tank,Tank,Tank,agrees,,164066.0,98.0,0.00169,3.4
+B · gpt-6-luna · V0 · P1,V0,P1,Q30,4.0,Tank,Tank,Tank,agrees,,164066.0,75.0,0.001678,3.3
+B · gpt-6-luna · V0 · P1,V0,P1,Q30,5.0,Tank,Tank,Tank,agrees,,164066.0,76.0,0.001679,3.6
+B · gpt-6-luna · V0 · P2,V0,P2,Q30,1.0,Tank,Tank,Tank,agrees,,164187.0,220.0,0.001752,7.4
+B · gpt-6-luna · V0 · P2,V0,P2,Q30,2.0,Tank,Tank,Tank,agrees,,164187.0,195.0,0.00174,5.6
+B · gpt-6-luna · V0 · P2,V0,P2,Q30,3.0,Tank,Tank,Tank,agrees,,164187.0,204.0,0.001744,12.8
+B · gpt-6-luna · V0 · P2,V0,P2,Q30,4.0,Tank,Tank,Tank,agrees,,164187.0,182.0,0.001733,18.7
+B · gpt-6-luna · V0 · P2,V0,P2,Q30,5.0,Tank,Tank,Tank,agrees,,164187.0,223.0,0.001754,17.6
+B · gpt-6-luna · V1 · P1,V1,P1,Q30,1.0,Tank,Tank,Tank,agrees,found,164056.0,167.0,0.02059,4.0
+B · gpt-6-luna · V1 · P1,V1,P1,Q30,2.0,Tank,Tank,Tank,agrees,found,164056.0,141.0,0.001711,24.1
+B · gpt-6-luna · V1 · P1,V1,P1,Q30,3.0,Tank,Tank,Tank,agrees,found,164056.0,193.0,0.001737,4.5
+B · gpt-6-luna · V1 · P1,V1,P1,Q30,4.0,Tank,Tank,Tank,agrees,found,164056.0,165.0,0.001723,25.9
+B · gpt-6-luna · V1 · P1,V1,P1,Q30,5.0,Tank,Tank,Tank,agrees,found,164056.0,137.0,0.001709,4.1
+B · gpt-6-luna · V1 · P2,V1,P2,Q30,1.0,Tank,Tank,Tank,agrees,found,164177.0,227.0,0.001756,9.2
+B · gpt-6-luna · V1 · P2,V1,P2,Q30,2.0,Tank,Tank,Tank,agrees,found,164177.0,302.0,0.001793,10.3
+B · gpt-6-luna · V1 · P2,V1,P2,Q30,3.0,Tank,Tank,Tank,agrees,found,164177.0,197.0,0.001741,29.1
+B · gpt-6-luna · V1 · P2,V1,P2,Q30,4.0,Tank,Tank,Tank,agrees,found,164177.0,237.0,0.001761,20.1
+B · gpt-6-luna · V1 · P2,V1,P2,Q30,5.0,Tank,Tank,Tank,agrees,found,164177.0,260.0,0.001772,9.3
+B · gpt-6-luna · V2 · P1,V2,P1,Q30,1.0,Tank,Tank,Tank,agrees,,164110.0,140.0,0.020584,3.7
+B · gpt-6-luna · V2 · P1,V2,P1,Q30,2.0,Tank,Tank,Tank,agrees,,164110.0,87.0,0.001685,23.8
+B · gpt-6-luna · V2 · P1,V2,P1,Q30,3.0,Tank,Tank,Tank,agrees,,164110.0,94.0,0.001688,4.1
+B · gpt-6-luna · V2 · P1,V2,P1,Q30,4.0,Tank,Tank,Tank,agrees,,164110.0,95.0,0.001689,13.7
+B · gpt-6-luna · V2 · P1,V2,P1,Q30,5.0,Tank,Tank,Tank,agrees,,164110.0,93.0,0.001688,3.8
+B · gpt-6-luna · V2 · P2,V2,P2,Q30,1.0,Tank,Tank,Tank,agrees,,164231.0,184.0,0.020621,6.2
+B · gpt-6-luna · V2 · P2,V2,P2,Q30,2.0,Tank,Tank,Tank,agrees,,164231.0,205.0,0.001745,11.5
+B · gpt-6-luna · V2 · P2,V2,P2,Q30,3.0,Tank,Tank,Tank,agrees,,164231.0,172.0,0.020615,1.8
+B · gpt-6-luna · V2 · P2,V2,P2,Q30,4.0,Tank,Tank,Tank,agrees,,164231.0,170.0,0.001728,2.6
+B · gpt-6-luna · V2 · P2,V2,P2,Q30,5.0,Tank,Tank,Tank,agrees,,164231.0,191.0,0.001738,1.4
+B · gpt-6-luna · V3 · P1,V3,P1,Q30,1.0,Tank,Tank,Tank,agrees,found,164004.0,140.0,0.02057,1.8
+B · gpt-6-luna · V3 · P1,V3,P1,Q30,2.0,Tank,Tank,Tank,agrees,found,164004.0,124.0,0.001702,1.2
+B · gpt-6-luna · V3 · P1,V3,P1,Q30,3.0,Tank,Tank,Tank,agrees,found,164004.0,144.0,0.001712,1.2
+B · gpt-6-luna · V3 · P1,V3,P1,Q30,4.0,Tank,Tank,Tank,agrees,found,164004.0,111.0,0.001696,1.0
+B · gpt-6-luna · V3 · P1,V3,P1,Q30,5.0,Tank,Tank,Tank,agrees,found,164004.0,111.0,0.001696,1.1
+B · gpt-6-luna · V3 · P2,V3,P2,Q30,1.0,Tank,Tank,Tank,agrees,found,164125.0,198.0,0.020615,2.0
+B · gpt-6-luna · V3 · P2,V3,P2,Q30,2.0,Tank,Tank,Tank,agrees,found,164125.0,210.0,0.001747,1.6
+B · gpt-6-luna · V3 · P2,V3,P2,Q30,3.0,Tank,Tank,Tank,agrees,found,164125.0,198.0,0.001741,1.5
+B · gpt-6-luna · V3 · P2,V3,P2,Q30,4.0,Tank,Tank,Tank,agrees,found,164125.0,210.0,0.001747,1.3
+B · gpt-6-luna · V3 · P2,V3,P2,Q30,5.0,Tank,Tank,Tank,agrees,found,164125.0,207.0,0.001745,1.7
+B · gpt-6-luna · V0 · P1,V0,P1,Q31,1.0,no,no,unknown,differs,,164053.0,93.0,0.020553,2.0
+B · gpt-6-luna · V0 · P1,V0,P1,Q31,2.0,unknown,unknown,unknown,agrees,,164053.0,191.0,0.020602,2.4
+B · gpt-6-luna · V0 · P1,V0,P1,Q31,3.0,no,no,unknown,differs,,164053.0,188.0,0.001735,2.4
+B · gpt-6-luna · V0 · P1,V0,P1,Q31,4.0,no,no,unknown,differs,,164053.0,163.0,0.001722,2.4
+B · gpt-6-luna · V0 · P1,V0,P1,Q31,5.0,no,no,unknown,differs,,164053.0,122.0,0.001702,1.1
+B · gpt-6-luna · V0 · P2,V0,P2,Q31,1.0,unknown,unknown,unknown,agrees,,164174.0,287.0,0.001786,35.2
+B · gpt-6-luna · V0 · P2,V0,P2,Q31,2.0,unknown,unknown,unknown,agrees,,164174.0,330.0,0.001807,25.4
+B · gpt-6-luna · V0 · P2,V0,P2,Q31,3.0,unknown,unknown,unknown,agrees,,164174.0,327.0,0.020685,11.6
+B · gpt-6-luna · V0 · P2,V0,P2,Q31,4.0,unknown,unknown,unknown,agrees,,164174.0,295.0,0.00179,14.6
+B · gpt-6-luna · V0 · P2,V0,P2,Q31,5.0,unknown,unknown,unknown,agrees,,164174.0,364.0,0.001824,33.7
+B · gpt-6-luna · V1 · P1,V1,P1,Q31,1.0,unknown,unknown,unknown,agrees,,164043.0,377.0,0.020694,10.9
+B · gpt-6-luna · V1 · P1,V1,P1,Q31,2.0,unknown,unknown,unknown,agrees,,164043.0,548.0,0.020779,11.1
+B · gpt-6-luna · V1 · P1,V1,P1,Q31,3.0,no,no,unknown,differs,,164043.0,156.0,0.001719,19.1
+B · gpt-6-luna · V1 · P1,V1,P1,Q31,4.0,unknown,unknown,unknown,agrees,,164043.0,304.0,0.001793,18.8
+B · gpt-6-luna · V1 · P1,V1,P1,Q31,5.0,no,no,unknown,differs,,164043.0,201.0,0.001741,19.8
+B · gpt-6-luna · V1 · P2,V1,P2,Q31,1.0,unknown,unknown,unknown,agrees,,164164.0,389.0,0.001836,20.6
+B · gpt-6-luna · V1 · P2,V1,P2,Q31,2.0,unknown,unknown,unknown,agrees,,164164.0,309.0,0.001796,24.4
+B · gpt-6-luna · V1 · P2,V1,P2,Q31,3.0,unknown,unknown,unknown,agrees,,164164.0,430.0,0.001857,15.1
+B · gpt-6-luna · V1 · P2,V1,P2,Q31,4.0,unknown,unknown,unknown,agrees,,164164.0,387.0,0.001835,24.9
+B · gpt-6-luna · V1 · P2,V1,P2,Q31,5.0,unknown,unknown,unknown,agrees,,164164.0,357.0,0.00182,14.2
+B · gpt-6-luna · V2 · P1,V2,P1,Q31,1.0,no,no,no,agrees,found,164097.0,97.0,0.020561,10.8
+B · gpt-6-luna · V2 · P1,V2,P1,Q31,2.0,no,no,no,agrees,found,164097.0,96.0,0.001689,20.9
+B · gpt-6-luna · V2 · P1,V2,P1,Q31,3.0,no,no,no,agrees,found,164097.0,101.0,0.020563,4.8
+B · gpt-6-luna · V2 · P1,V2,P1,Q31,4.0,no,no,no,agrees,read it,164097.0,87.0,0.001685,38.8
+B · gpt-6-luna · V2 · P1,V2,P1,Q31,5.0,no,no,no,agrees,found,164097.0,112.0,0.001697,10.2
+B · gpt-6-luna · V2 · P2,V2,P2,Q31,1.0,no,no,no,agrees,found,164218.0,247.0,0.020651,3.5
+B · gpt-6-luna · V2 · P2,V2,P2,Q31,2.0,no,no,no,agrees,found,164218.0,211.0,0.001748,2.2
+B · gpt-6-luna · V2 · P2,V2,P2,Q31,3.0,no,no,no,agrees,found,164218.0,245.0,0.001765,1.7
+B · gpt-6-luna · V2 · P2,V2,P2,Q31,4.0,no,no,no,agrees,found,164218.0,272.0,0.001778,2.0
+B · gpt-6-luna · V2 · P2,V2,P2,Q31,5.0,no,no,no,agrees,found,164218.0,235.0,0.00176,1.4
+B · gpt-6-luna · V3 · P1,V3,P1,Q31,1.0,unknown,unknown,unknown,agrees,,163991.0,407.0,0.020702,3.1
+B · gpt-6-luna · V3 · P1,V3,P1,Q31,2.0,unknown,unknown,unknown,agrees,,163991.0,343.0,0.001812,2.1
+B · gpt-6-luna · V3 · P1,V3,P1,Q31,3.0,no,no,unknown,differs,,163991.0,121.0,0.001701,1.1
+B · gpt-6-luna · V3 · P1,V3,P1,Q31,4.0,unknown,unknown,unknown,agrees,,163991.0,325.0,0.001803,2.1
+B · gpt-6-luna · V3 · P1,V3,P1,Q31,5.0,unknown,unknown,unknown,agrees,,163991.0,331.0,0.001806,2.2
+B · gpt-6-luna · V3 · P2,V3,P2,Q31,1.0,unknown,unknown,unknown,agrees,,164112.0,380.0,0.020704,3.0
+B · gpt-6-luna · V3 · P2,V3,P2,Q31,2.0,unknown,unknown,unknown,agrees,,164112.0,377.0,0.00183,2.1
+B · gpt-6-luna · V3 · P2,V3,P2,Q31,3.0,unknown,unknown,unknown,agrees,,164112.0,320.0,0.001801,2.0
+B · gpt-6-luna · V3 · P2,V3,P2,Q31,4.0,unknown,unknown,unknown,agrees,,164112.0,345.0,0.001814,1.9
+B · gpt-6-luna · V3 · P2,V3,P2,Q31,5.0,unknown,unknown,unknown,agrees,,164112.0,384.0,0.001833,2.1
+B · gpt-6-luna · V0 · P1,V0,P1,Q32,1.0,yes,yes,yes,agrees,,164045.0,186.0,0.020599,4.2
+B · gpt-6-luna · V0 · P1,V0,P1,Q32,2.0,yes,yes,yes,agrees,,164045.0,137.0,0.001709,2.4
+B · gpt-6-luna · V0 · P1,V0,P1,Q32,3.0,yes,yes,yes,agrees,,164045.0,157.0,0.001719,2.2
+B · gpt-6-luna · V0 · P1,V0,P1,Q32,4.0,yes,yes,yes,agrees,,164045.0,119.0,0.0017,2.0
+B · gpt-6-luna · V0 · P1,V0,P1,Q32,5.0,yes,yes,yes,agrees,,164045.0,131.0,0.001706,14.6
+B · gpt-6-luna · V0 · P2,V0,P2,Q32,1.0,yes,yes,yes,agrees,,164166.0,286.0,0.001785,20.2
+B · gpt-6-luna · V0 · P2,V0,P2,Q32,2.0,yes,yes,yes,agrees,,164166.0,541.0,0.001912,11.9
+B · gpt-6-luna · V0 · P2,V0,P2,Q32,3.0,yes,yes,yes,agrees,,164166.0,413.0,0.001848,30.5
+B · gpt-6-luna · V0 · P2,V0,P2,Q32,4.0,yes,yes,yes,agrees,,164166.0,480.0,0.001882,8.9
+B · gpt-6-luna · V0 · P2,V0,P2,Q32,5.0,yes,yes,yes,agrees,,164166.0,398.0,0.001841,10.3
+B · gpt-6-luna · V1 · P1,V1,P1,Q32,1.0,yes,yes,yes,agrees,,164035.0,250.0,0.001766,33.1
+B · gpt-6-luna · V1 · P1,V1,P1,Q32,2.0,yes,yes,yes,agrees,,164035.0,149.0,0.001715,44.8
+B · gpt-6-luna · V1 · P1,V1,P1,Q32,3.0,yes,yes,yes,agrees,,164035.0,186.0,0.001734,15.5
+B · gpt-6-luna · V1 · P1,V1,P1,Q32,4.0,yes,yes,yes,agrees,,164035.0,214.0,0.001748,6.4
+B · gpt-6-luna · V1 · P1,V1,P1,Q32,5.0,yes,yes,yes,agrees,,164035.0,177.0,0.001729,18.9
+B · gpt-6-luna · V1 · P2,V1,P2,Q32,1.0,yes,yes,yes,agrees,,164156.0,470.0,0.001877,20.6
+B · gpt-6-luna · V1 · P2,V1,P2,Q32,2.0,yes,yes,yes,agrees,,164156.0,597.0,0.00194,21.0
+B · gpt-6-luna · V1 · P2,V1,P2,Q32,3.0,yes,yes,yes,agrees,,164156.0,551.0,0.001917,30.9
+B · gpt-6-luna · V1 · P2,V1,P2,Q32,4.0,yes,yes,yes,agrees,,164156.0,386.0,0.001835,20.3
+B · gpt-6-luna · V1 · P2,V1,P2,Q32,5.0,yes,yes,yes,agrees,,164156.0,380.0,0.001832,9.9
+B · gpt-6-luna · V2 · P1,V2,P1,Q32,1.0,yes,yes,yes,agrees,,164089.0,264.0,0.020643,10.6
+B · gpt-6-luna · V2 · P1,V2,P1,Q32,2.0,yes,yes,yes,agrees,,164089.0,276.0,0.001779,15.3
+B · gpt-6-luna · V2 · P1,V2,P1,Q32,3.0,yes,yes,yes,agrees,,164089.0,409.0,0.001846,9.2
+B · gpt-6-luna · V2 · P1,V2,P1,Q32,4.0,yes,yes,yes,agrees,,164089.0,295.0,0.001789,14.6
+B · gpt-6-luna · V2 · P1,V2,P1,Q32,5.0,yes,yes,yes,agrees,,164089.0,342.0,0.001812,20.0
+B · gpt-6-luna · V2 · P2,V2,P2,Q32,1.0,yes,yes,yes,agrees,,164210.0,540.0,0.020796,3.5
+B · gpt-6-luna · V2 · P2,V2,P2,Q32,2.0,yes,yes,yes,agrees,,164210.0,573.0,0.001929,3.5
+B · gpt-6-luna · V2 · P2,V2,P2,Q32,3.0,yes,yes,yes,agrees,,164210.0,629.0,0.001957,4.4
+B · gpt-6-luna · V2 · P2,V2,P2,Q32,4.0,yes,yes,yes,agrees,,164210.0,577.0,0.001931,4.1
+B · gpt-6-luna · V2 · P2,V2,P2,Q32,5.0,yes,yes,yes,agrees,,164210.0,679.0,0.001982,4.3
+B · gpt-6-luna · V3 · P1,V3,P1,Q32,1.0,yes,yes,yes,agrees,,163983.0,158.0,0.020577,2.0
+B · gpt-6-luna · V3 · P1,V3,P1,Q32,2.0,yes,yes,yes,agrees,,163983.0,177.0,0.001729,1.3
+B · gpt-6-luna · V3 · P1,V3,P1,Q32,3.0,yes,yes,yes,agrees,,163983.0,231.0,0.001756,1.8
+B · gpt-6-luna · V3 · P1,V3,P1,Q32,4.0,yes,yes,yes,agrees,,163983.0,137.0,0.001709,1.2
+B · gpt-6-luna · V3 · P1,V3,P1,Q32,5.0,yes,yes,yes,agrees,,163983.0,190.0,0.001735,1.4
+B · gpt-6-luna · V3 · P2,V3,P2,Q32,1.0,yes,yes,yes,agrees,,164104.0,368.0,0.020697,3.5
+B · gpt-6-luna · V3 · P2,V3,P2,Q32,2.0,yes,yes,yes,agrees,,164104.0,494.0,0.001888,6.3
+B · gpt-6-luna · V3 · P2,V3,P2,Q32,3.0,yes,yes,yes,agrees,,164104.0,363.0,0.001823,2.6
+B · gpt-6-luna · V3 · P2,V3,P2,Q32,4.0,yes,yes,yes,agrees,,164104.0,479.0,0.001881,2.9
+B · gpt-6-luna · V3 · P2,V3,P2,Q32,5.0,yes,yes,yes,agrees,,164104.0,533.0,0.001908,4.9
+B · gpt-6-luna · V4 · P1,V4,P1,Q32,1.0,no,no,no,agrees,found,164100.0,143.0,0.020584,3.0
+B · gpt-6-luna · V4 · P1,V4,P1,Q32,2.0,no,no,no,agrees,found,164100.0,163.0,0.001723,1.6
+B · gpt-6-luna · V4 · P1,V4,P1,Q32,3.0,no,no,no,agrees,found,164100.0,161.0,0.001722,1.5
+B · gpt-6-luna · V4 · P1,V4,P1,Q32,4.0,no,no,no,agrees,found,164100.0,128.0,0.001705,1.4
+B · gpt-6-luna · V4 · P1,V4,P1,Q32,5.0,no,no,no,agrees,found,164100.0,139.0,0.001711,1.4
+B · gpt-6-luna · V4 · P2,V4,P2,Q32,1.0,no,no,no,agrees,found,164221.0,377.0,0.020716,3.0
+B · gpt-6-luna · V4 · P2,V4,P2,Q32,2.0,no,no,no,agrees,found,164221.0,401.0,0.001843,2.4
+B · gpt-6-luna · V4 · P2,V4,P2,Q32,3.0,no,no,no,agrees,found,164221.0,429.0,0.001857,2.5
+B · gpt-6-luna · V4 · P2,V4,P2,Q32,4.0,no,no,no,agrees,found,164221.0,288.0,0.001786,1.7
+B · gpt-6-luna · V4 · P2,V4,P2,Q32,5.0,no,no,no,agrees,found,164221.0,368.0,0.001826,2.1

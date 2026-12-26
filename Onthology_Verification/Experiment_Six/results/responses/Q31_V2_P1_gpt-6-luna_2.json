@@ -1,0 +1,19 @@
+{
+  "model": "gpt-6-luna",
+  "version": "V2",
+  "prompt": "P1",
+  "question": "Q31",
+  "repetition": 2,
+  "instructions": "Use the supplied file to answer the question.\n\nAfter your response, add one last line in the form `FINAL: <answer>`, containing only the answer: the name of a class, or one word: yes, no or unknown.\n\nQuestion:\nIs the individual tank_001 a material object according to the supplied model?",
+  "input_file": "gunnerus_V2.owl",
+  "reasoning_effort": "medium",
+  "input_sha256": "28dbf7ac9ee8c2d8d3d7922c7591627bd0eef4e09709ef7ecedf003f8054c5b7",
+  "served_model": "gpt-6-luna",
+  "cached_input_tokens": 164094,
+  "status": "completed",
+  "response": "No. `Tank` is a subclass of `Space`, which is defined as disjoint from `MaterialObject`.\n\nFINAL: no",
+  "input_tokens": 164097,
+  "output_tokens": 96,
+  "cost_usd": 0.001689,
+  "seconds": 20.9
+}
