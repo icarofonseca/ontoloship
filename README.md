@@ -62,6 +62,22 @@ corrected identifications. The source says the tank data is superseded, so the
 generated individuals should not be assumed to describe the vessel's current
 state. The output retains the core ontology IRI and is an extended copy, not a
 separate ontology to import alongside the original.
+
+## Interactive report of the experiments
+
+[docs/index.html](./docs/index.html) summarises the six experiments in
+`Onthology_Verification/`. Open it with a double-click, or publish it with GitHub Pages:
+**Settings > Pages > Deploy from a branch**, then choose the branch and the folder `/docs`.
+
+All scores come from the saved results. After a new run, update them from the
+repository root (Python only, no packages and no API calls):
+
+```sh
+python docs/build_data.py
+```
+
+The text in `docs/index.html` is written by hand, so check it after a new run.
+
 ![Alt text](./table_6.1.png)
 
 ![Alt text](./table_6.2.png)

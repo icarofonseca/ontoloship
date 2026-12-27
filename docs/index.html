@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do We Still Need Ontologies in the Age of Large Language Models?</title>
+<meta name="description" content="Interactive report of six experiments with the research vessel RV Gunnerus: a formal reasoner and a large language model answer the same engineering questions from an ontology and from plain JSON.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="tabs" role="tablist" aria-label="Report sections">
+  <a role="tab" id="tab-summary" href="#summary" aria-controls="summary">Summary</a>
+  <a role="tab" id="tab-experiment-1" href="#experiment-1" aria-controls="experiment-1">I. Baseline</a>
+  <a role="tab" id="tab-experiment-2" href="#experiment-2" aria-controls="experiment-2">II. Meaning</a>
+  <a role="tab" id="tab-experiment-3" href="#experiment-3" aria-controls="experiment-3">III. Object or record</a>
+  <a role="tab" id="tab-experiment-4" href="#experiment-4" aria-controls="experiment-4">IV. Terms and numbers</a>
+  <a role="tab" id="tab-experiment-5" href="#experiment-5" aria-controls="experiment-5">V. Lifecycle</a>
+  <a role="tab" id="tab-experiment-6" href="#experiment-6" aria-controls="experiment-6">VI. Changed axioms</a>
+  <a role="tab" id="tab-future-work" href="#future-work" aria-controls="future-work">Limits and future work</a>
+</nav>
+
+<main>
+<noscript><p class="note">The charts and result tables need JavaScript. The text can be read without it.</p></noscript>
+
+<!-- ==================================================== SUMMARY -->
+<section class="panel" id="summary" role="tabpanel" aria-labelledby="tab-summary">
+
+  <div class="hero">
+    <div>
+      <h1>Do We Still Need Ontologies in the Age of Large Language Models?</h1>
+      <p class="byline">An experimental investigation of semantic interpretation in naval architecture<br>
+        Felipe Ferrari and Icaro Fonseca · December 2026 · Pilot study with the research vessel RV Gunnerus</p>
+      <p class="answer"><strong>Yes, but not for everything.</strong> To find a stated fact, a plain JSON file was as good as the
+        ontology, with about 23 times fewer tokens. The ontology changed the answers when they depended on what a concept
+        means, or on how a record is linked to a real object.</p>
+      <p>The language model was least reliable about what the ontology does <em>not</em> say. The formal reasoner
+        handles that case by design, but it cannot read notes, explain or add numbers. In this pilot the two
+        complement each other.</p>
+    </div>
+    <figure>
+      <figcaption>
+        <h2>The ontology made a difference in Experiments II and III</h2>
+        <p>GPT-6 Luna answers that agree with the reference, as graded</p>
+      </figcaption>
+      <div class="switch" role="group" aria-label="Prompt" id="prompt-switch">
+        <button data-value="both" aria-pressed="true">Both prompts</button>
+        <button data-value="P1" aria-pressed="false">P1 minimal</button>
+        <button data-value="P2" aria-pressed="false">P2 source-grounded</button>
+      </div>
+      <div id="overview-chart"></div>
+    </figure>
+  </div>
+
+  <dl class="figures">
+    <div><dt>experiments</dt><dd>6</dd></div>
+    <div><dt>questions</dt><dd id="fig-questions"></dd></div>
+    <div><dt>GPT-6 Luna answers</dt><dd id="fig-luna"></dd></div>
+    <div><dt>GPT-6.3 Astra answers, stopped because of cost</dt><dd id="fig-astra"></dd></div>
+    <div><dt>times more input tokens with the ontology than with the JSON</dt><dd id="fig-ratio"></dd></div>
+  </dl>
+
+  <h2 id="perspectives">Six perspectives on one question</h2>
+  <p>Each experiment attacks the main question from a different side. Select an experiment to see its method and
+    every answer.</p>
+  <div class="scroll">
+  <table class="stack perspectives">
+    <thead><tr><th>Experiment</th><th>What it asks</th><th>OWL</th><th>JSON</th><th>What it says about the main question</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#experiment-1">I. Baseline</a></td>
+        <td>Does an ontology help to find a fact that is already written in the file?</td>
+        <td data-score="1 OWL"></td><td data-score="1 JSON"></td>
+        <td><strong>Not needed.</strong> Both files gave correct answers. The main lesson was the cost: 6 calls with GPT-6.3 Astra
+          cost over USD 10.</td></tr>
+      <tr><td><a href="#experiment-2">II. Meaning</a></td>
+        <td>Does the model use the definitions of the ontology, or everyday ideas?</td>
+        <td data-score="2 OWL"></td><td data-score="2 JSON"></td>
+        <td><strong>Needed</strong> when a word must have one agreed meaning. With JSON, a tank was always a material object. With
+          the ontology, never.</td></tr>
+      <tr><td><a href="#experiment-3">III. Object or record</a></td>
+        <td>Does the model separate a real tank from the record that describes it?</td>
+        <td data-score="3 OWL"></td><td data-score="3 JSON"></td>
+        <td><strong>Needed</strong> to link records to real objects. Neither file made the model reliable when the answer
+          is open.</td></tr>
+      <tr><td><a href="#experiment-4">IV. Terms and numbers</a></td>
+        <td>Does the model separate wording, classification codes and quantities?</td>
+        <td data-score="4 OWL"></td><td data-score="4 JSON"></td>
+        <td><strong>No clear difference.</strong> The terms are plain text in both files. Counting was the weak point, and a query
+          does that better.</td></tr>
+      <tr><td><a href="#experiment-5">V. Lifecycle</a></td>
+        <td>Does the model handle replaced, corrected and incomplete information?</td>
+        <td data-score="5 OWL"></td><td data-score="5 JSON"></td>
+        <td><strong>Not needed</strong> when a clear note exists. The model could use the notes. The reasoner could be asked
+          only 1 of the 5 questions.</td></tr>
+      <tr><td><a href="#experiment-6">VI. Changed axioms</a></td>
+        <td>Does the answer change when only the formal rules change?</td>
+        <td data-score="6 OWL"></td><td>not applicable</td>
+        <td><strong>Useful, if rules are explicit.</strong> With P2, the model followed every change. With P1, it sometimes
+          invented a missing rule.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">The scores are answers that agree with the reference, out of the answers that could be graded, for GPT-6 Luna with both
+    prompts. The JSON file has no class hierarchy, so an answer that differs from the ontology can still be good
+    engineering. "Differs" does not mean "wrong".</p>
+
+  <h2 id="hypotheses">Hypotheses and what the results say</h2>
+  <p>The four hypotheses come from the experiments document, dated 21 December 2026. The runs started on 24 December. They were not
+    formally registered before the study.</p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Hypothesis</th><th>Result</th><th>Evidence</th></tr></thead>
+    <tbody>
+      <tr><td><strong>H1. Retrieval.</strong> A language model finds stated information equally well in JSON and in an ontology.</td>
+        <td><strong>Supported</strong></td>
+        <td>Experiment I: 10/10 with both files. In Experiment IV, the listed and reported values (Q18, Q21) were correct
+          in all 40 answers.</td></tr>
+      <tr><td><strong>H2. Meaning.</strong> An ontology makes the interpretation more consistent when a definition differs from everyday
+        language.</td>
+        <td><strong>Supported, with one open point</strong></td>
+        <td>Q09: 10/10 with the ontology, 0/10 with JSON. Q13: 10/10 and 0/10. The ontology also contains more knowledge than
+          the JSON, so the effect of the <em>format</em> is not separated from the effect of the <em>knowledge</em>.</td></tr>
+      <tr><td><strong>H3. Formal reasoning.</strong> A reasoner is more reliable for logical conclusions, negative statements and
+        consistency.</td>
+        <td><strong>Partly supported</strong></td>
+        <td>For open cases, yes: the model answered "no" instead of "unknown" in 8 of 10 answers to Q14 and in 7 of 15 P1 answers to
+          Q31. For class inference and consistency, no difference was found: all 50 consistency answers (Q32) were
+          correct.</td></tr>
+      <tr><td><strong>H4. Complementarity.</strong> A language model adds value where the meaning is not formalised.</td>
+        <td><strong>Supported</strong></td>
+        <td>HermiT could not be asked 8 questions of Experiments IV and V (Q20, Q22 to Q24, Q26 to Q29). With the ontology,
+          all 80 answers of the model agree with the reference.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">HermiT defines most of the reference answers. Its perfect score is therefore a definition, not an independent
+    result.</p>
+
+  <h2 id="methodology">Methodology shared by all experiments</h2>
+  <div class="columns three">
+    <div>
+      <h3>Research questions</h3>
+      <p>To what extent does an explicit ontology improve the accuracy, consistency and reliability of a language model that
+        interprets naval architecture information?</p>
+      <ul>
+        <li><strong>RQ1.</strong> Is information found equally well in both formats? (I, IV)</li>
+        <li><strong>RQ2.</strong> Does explicit meaning improve interpretation? (II, III)</li>
+        <li><strong>RQ3.</strong> Can the model reproduce the conclusions of a reasoner? (II, III, VI)</li>
+        <li><strong>RQ4.</strong> Does the ontology help to separate known, inferred and unknown information? (III, IV, VI)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Three tests</h3>
+      <ul>
+        <li><strong>Test A, reference:</strong> the HermiT reasoner reads the ontology (OWL). It reports only what can be
+          proven.</li>
+        <li><strong>Test B:</strong> GPT-6 Luna reads the same ontology.</li>
+        <li><strong>Test C:</strong> GPT-6 Luna reads the original metadata (JSON).</li>
+      </ul>
+      <p>A against B compares logic with language. B against C, the main comparison, shows what the ontology adds.</p>
+    </div>
+    <div>
+      <h3>Protocol</h3>
+      <ul>
+        <li>Each call is independent: no history, no tools, no other files.</li>
+        <li>The complete file is sent. A call that does not fit fails, it is never cut.</li>
+        <li>Model <code>gpt-6-luna</code>, reasoning effort "medium" in every call.</li>
+        <li>Two prompts and 5 repetitions for each question. Experiment I has 1 repetition.</li>
+        <li>The model never sees the reference answers.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Grading and metrics</h3>
+      <ul>
+        <li>Each answer ends with a line <code>FINAL: ...</code>. Only this line is graded, by fixed rules.</li>
+        <li><strong>Agreement:</strong> answers equal to the reference, out of the answers that could be graded.</li>
+        <li><strong>Review:</strong> the line cannot be read automatically. It is never guessed and not counted.</li>
+        <li><strong>Repeatability:</strong> share of repetitions with the most common answer, averaged over the questions.</li>
+        <li><strong>Unknown:</strong> neither the statement nor its opposite can be proven. In OWL, missing information does
+          not mean "no" (open-world assumption).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Reference answers</h3>
+      <ul>
+        <li><strong>Logic:</strong> what HermiT can or cannot prove.</li>
+        <li><strong>Calculation:</strong> values read or added directly from the data.</li>
+        <li><strong>Reading:</strong> notes in the file, read by a person, where HermiT is not applicable.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>The ontology is taken as the agreed definition. Whether it is the best definition is not tested.</li>
+        <li>Both files hold the same engineering values: all 488 non-empty values of the JSON were found in the ontology.</li>
+        <li>The references say what the files state, not what is installed on the ship.</li>
+        <li>Costs are calculated from token counts and the list prices of 23 December 2026.</li>
+      </ul>
+    </div>
+  </div>
+  <details><summary>The two prompts, word for word</summary>
+    <p><strong>P1, minimal:</strong> shows the spontaneous interpretation.</p><pre id="prompt-P1"></pre>
+    <p><strong>P2, source-grounded:</strong> shows the interpretation under strict instructions.</p><pre id="prompt-P2"></pre>
+    <p>Both prompts were followed by an instruction to end with a <code>FINAL:</code> line. For yes/no questions, that
+      instruction names "unknown" as a possible answer, which is a small hint.</p>
+  </details>
+  <details><summary>Input files and checksums (SHA-256)</summary><div class="scroll" id="inputs"></div></details>
+</section>
+
+<!-- ==================================================== EXPERIMENT I -->
+<section class="panel" id="experiment-1" role="tabpanel" aria-labelledby="tab-experiment-1">
+  <header class="lead">
+    <p class="kind">Experiment I · Baseline · Explicit information retrieval</p>
+    <h1>Both files gave the right answers. The most important result was the cost.</h1>
+    <p>With GPT-6.3 Astra, 6 questions cost over USD 10. The experiment was stopped and every later run used GPT-6 Luna.</p>
+  </header>
+
+  <div class="columns">
+    <div><h3>Role in the study</h3>
+      <p>This is the <strong>baseline</strong> (control group). The answers are written in the file and need no interpretation. If a
+        configuration failed here, the later experiments could not be trusted.</p></div>
+    <div><h3>Hypothesis</h3>
+      <p>H1: the ontology and the JSON perform similarly. The JSON could be better, because it is more compact.</p></div>
+    <div><h3>Assumptions</h3>
+      <ul><li>A stated value has one correct answer.</li>
+        <li>One repetition is enough to detect a basic failure, but not to measure repeatability.</li></ul></div>
+    <div><h3>Method</h3>
+      <p>5 questions, 2 files, 2 prompts, 1 repetition: 20 calls with GPT-6 Luna. The 6 earlier calls with GPT-6.3 Astra are kept. The list
+        in Q05 is also scored with precision and recall.</p></div>
+  </div>
+
+  <h2>The cost of one question with the ontology</h2>
+  <figure>
+    <figcaption><p>Average estimated cost of one call, in USD. Prompt cache not used in any of these calls.</p></figcaption>
+    <div id="cost-chart"></div>
+  </figure>
+  <ul>
+    <li>Each call sends the whole ontology, about 164,000 tokens. The question itself is a very small part.</li>
+    <li>For the same input, Astra cost about <strong id="astra-factor"></strong> times more than Luna.</li>
+    <li>The 6 Astra calls are estimated at <strong id="astra-total"></strong>, and OpenAI charged over USD 10. All
+      <span id="luna-count"></span> Luna calls of the six experiments together are estimated at <strong id="luna-total"></strong>.</li>
+    <li>All 6 Astra answers were correct, but so were all Luna answers. For retrieval, the more expensive model brought
+      no benefit.</li>
+  </ul>
+
+  <h2>Results</h2>
+  <div data-results="1"></div>
+
+  <div class="columns">
+    <div><h3>Findings</h3>
+      <ul><li>All 26 model answers are correct and equal to HermiT.</li>
+        <li>For the list of tanks (Q05), precision and recall are 100% in every configuration.</li>
+        <li>The ontology needs about 23 times more input tokens for the same answers.</li></ul></div>
+    <div><h3>Limits</h3>
+      <ul><li>One repetition, so repeatability is unknown.</li>
+        <li>Five easy questions with the maximum score cannot rank the configurations.</li>
+        <li>Astra was not run on the JSON file, and only once with P2.</li></ul></div>
+    <div class="conclusion"><h3>What it says about the main question</h3>
+      <p>For simple retrieval, the ontology is not needed. Sending a full ontology with every question is also an expensive
+        way to use it.</p></div>
+  </div>
+</section>
+
+<!-- ==================================================== EXPERIMENT II -->
+<section class="panel" id="experiment-2" role="tabpanel" aria-labelledby="tab-experiment-2">
+  <header class="lead">
+    <p class="kind">Experiment II · Semantic classification</p>
+    <h1>The ontology replaced the everyday idea of a tank with the agreed definition</h1>
+    <p>Asked whether Tank 1 is a material object, the model said "yes" 10 times out of 10 with the JSON, and "unknown" 10 times out of 10
+      with the ontology.</p>
+  </header>
+
+  <div class="columns">
+    <div><h3>Role in the study</h3>
+      <p>Tests whether the model respects the way the ontology classifies things. Different engineers use the word "tank" for the volume, the
+        steel structure or a component.</p></div>
+    <div><h3>Hypothesis</h3>
+      <p>H2: with the ontology, the model follows the definition. Expected for Q09: "yes" from the JSON as an engineering idea, and
+        "unknown" or a wrong "no" from the ontology.</p></div>
+    <div><h3>Assumptions</h3>
+      <ul><li>The ontology's view of a tank as a <em>space</em> is the agreed definition.</li>
+        <li>Classes in different branches may overlap, unless the ontology says that they do not.</li></ul></div>
+    <div><h3>Method</h3>
+      <p>6 questions, 2 files, 2 prompts, 5 repetitions: 120 calls. HermiT tests each class and its opposite. If neither can be proven,
+        the reference is "unknown".</p></div>
+  </div>
+
+  <h2>Why the correct answer to Q09 is "unknown"</h2>
+  <figure>
+    <div class="scroll">
+    <svg class="diagram" viewBox="0 0 760 300" role="img" aria-label="Class tree. Physical entity has two branches: material object with ship and RV Gunnerus, and space with compartment, tank and Tank 1. No link between Tank 1 and material object is stated.">
+      <g class="link"><path d="M380 46V66H190V86M380 66H560V86M190 120V146M560 120V146M560 180V206M190 180V206M560 240V256"/></g>
+      <path class="missing" d="M470 273H60V103H100"/>
+      <g class="node"><rect x="290" y="12" width="180" height="34"/><rect x="100" y="86" width="180" height="34"/><rect x="470" y="86" width="180" height="34"/>
+        <rect x="100" y="146" width="180" height="34"/><rect x="470" y="146" width="180" height="34"/><rect x="470" y="206" width="180" height="34"/></g>
+      <g class="node individual"><rect x="100" y="206" width="180" height="34" rx="17"/><rect x="470" y="256" width="180" height="34" rx="17"/></g>
+      <g class="text"><text x="380" y="34">Physical entity</text><text x="190" y="108">Material object</text><text x="560" y="108">Space</text>
+        <text x="190" y="168">Ship</text><text x="560" y="168">Compartment</text><text x="560" y="228">Tank</text>
+        <text x="190" y="228">RV Gunnerus</text><text x="560" y="278">Tank 1</text></g>
+      <text class="question" x="265" y="263">Also a material object? Not stated</text>
+    </svg></div>
+    <figcaption><p>Boxes are classes, rounded boxes are individual things. The ontology never says that a tank is a material object, and never says
+      that it is not.</p><p class="scroll-hint">Scroll the figure sideways to see all of it.</p></figcaption>
+  </figure>
+
+  <h2>Results</h2>
+  <div data-results="2"></div>
+
+  <div class="columns">
+    <div><h3>Findings</h3>
+      <ul><li><strong>A and B:</strong> with the ontology, 59 of 60 answers equal HermiT. The other one says "Answer: No" like HermiT, but ends
+          with "unknown".</li>
+        <li><strong>B and C:</strong> the largest difference is Q09. The JSON answer is reasonable engineering, but it does not
+          follow the agreed definition.</li>
+        <li><strong>P1 and P2:</strong> with JSON, the strict prompt changed Q07 and Q08 from "yes" to "unknown" (9 of 10). The JSON
+          does not state these classes, so the caution is justified. For Q09 the strict prompt did not help.</li></ul></div>
+    <div><h3>Limits</h3>
+      <ul><li>The ontology contains the class tree and the JSON does not. The knowledge may matter more than the OWL format.</li>
+        <li>One individual (Tank 1) carries most of the questions.</li>
+        <li>The result depends on the wording: Experiment VI asks almost the same as Q09 (Q31, V0) and P1 fails in 4 of 5.</li></ul></div>
+    <div class="conclusion"><h3>What it says about the main question</h3>
+      <p>An ontology matters when a word must mean the same to everyone. A strict prompt did not replace it.</p></div>
+  </div>
+</section>
+
+<!-- ==================================================== EXPERIMENT III -->
+<section class="panel" id="experiment-3" role="tabpanel" aria-labelledby="tab-experiment-3">
+  <header class="lead">
+    <p class="kind">Experiment III · Physical entities versus information representations</p>
+    <h1>Explicit links tell a real tank from its record. Open questions stay difficult.</h1>
+    <p>Asked how many records are linked to a tank, the model was right 10 times out of 10 with the ontology and never with the JSON.</p>
+  </header>
+
+  <div class="columns">
+    <div><h3>Role in the study</h3>
+      <p>A digital twin must know which data describes which real object. This experiment tests whether the model separates the
+        two.</p></div>
+    <div><h3>Hypothesis</h3>
+      <p>No separate hypothesis was written before the run. The results are read against H2 (meaning) and H3 (formal
+        reasoning).</p></div>
+    <div><h3>Assumptions</h3>
+      <ul><li>One tank was created for each <em>numbered</em> record. This is a modelling decision and does not prove that the ship has 19
+          tanks.</li>
+        <li>For Q12 to Q16 the ontology is the reference. For Q17 it is a note, read by a person.</li></ul></div>
+    <div><h3>Method</h3>
+      <p>6 questions, 2 files, 2 prompts, 5 repetitions: 120 calls. HermiT is not applicable to Q17, because the evidence is a sentence
+        about the real ship.</p></div>
+  </div>
+
+  <h2>26 records, but only 19 tanks</h2>
+  <figure>
+    <div class="scroll" id="records-figure"></div>
+    <figcaption><p>Each square is a tank record, and each circle is a tank in the ontology. The 7 unlinked records have no tank number. The
+      ontology also has 14 equipment records and no equipment objects.</p><p class="scroll-hint">Scroll the figure sideways to see all of it.</p></figcaption>
+  </figure>
+
+  <h2>Results</h2>
+  <div data-results="3"></div>
+
+  <div class="columns">
+    <div><h3>Findings</h3>
+      <ul><li><strong>Q13:</strong> the JSON has no links between records and tanks. The model did not say so. It counted all records
+          instead.</li>
+        <li><strong>Q14:</strong> with the ontology, 8 of 10 answers say "no". This is sensible, but the ontology does not state it, so
+          HermiT answers "unknown".</li>
+        <li><strong>Q17:</strong> all 20 answers say that 26 tanks cannot be concluded. 16 end with "no" and 4 with "unknown", so
+          the automatic score is too strict.</li>
+        <li><strong>P2</strong> made the model more careful, which does not always raise the score. In Q16 with the ontology, agreement
+          fell from 5 to 1.</li></ul></div>
+    <div><h3>Limits</h3>
+      <ul><li>Q16 and Q17 allow both "no" and "unknown" for the same idea. Their scores say more about the choice of word than about
+          understanding.</li>
+        <li>In Test C, several questions ask about things that the JSON does not contain.</li>
+        <li>As in Experiment II, knowledge and format are not separated.</li></ul></div>
+    <div class="conclusion"><h3>What it says about the main question</h3>
+      <p>The ontology adds an explicit link between data and object, so the question has a definite answer. The reasoner is more
+        reliable in separating "not stated" from "false".</p></div>
+  </div>
+</section>
+
+<!-- ==================================================== EXPERIMENT IV -->
+<section class="panel" id="experiment-4" role="tabpanel" aria-labelledby="tab-experiment-4">
+  <header class="lead">
+    <p class="kind">Experiment IV · Engineering terminology and numerical interpretation</p>
+    <h1>The model kept terms, codes and quantities apart. Its errors were in counting.</h1>
+    <p>Only 4 of 140 answers are really wrong. All four count 10 fuel records instead of 9.</p>
+  </header>
+
+  <div class="columns">
+    <div><h3>Role in the study</h3>
+      <p>"Fuel oil" can be a word, a classification code or an amount. Mixing them up gives a wrong capacity in a real
+        calculation.</p></div>
+    <div><h3>Hypothesis</h3>
+      <p>No separate hypothesis was written. The document expected an advantage for the model, because it can read
+        descriptions (H4).</p></div>
+    <div><h3>Assumptions</h3>
+      <ul><li>The reference is the <em>recorded</em> capacity. Two records mention two tanks in their location but give the capacity of
+          one.</li>
+        <li>An "optional" tank may or may not be installed, so Q23 is "unknown".</li></ul></div>
+    <div><h3>Method</h3>
+      <p>7 questions, 2 files, 2 prompts, 5 repetitions: 140 calls. HermiT is asked 3 questions. It cannot explain (Q20), add (Q22) or
+        interpret text (Q23, Q24). Python calculates the sum for Q22.</p></div>
+  </div>
+
+  <h2>One question, five defensible totals</h2>
+  <figure>
+    <figcaption><p>Fuel oil capacity of RV Gunnerus in m³, by definition</p></figcaption>
+    <div id="fuel-chart"></div>
+  </figure>
+
+  <h2>Results</h2>
+  <div data-results="4"></div>
+
+  <div class="columns">
+    <div><h3>Findings</h3>
+      <ul><li><strong>Quantities:</strong> the reported total (60.2 m³) and the calculated sum (62.8 m³) were kept apart in all 40
+          answers. No answer gave a tank capacity as the fuel on board.</li>
+        <li><strong>Counting (Q19):</strong> 3 of 10 answers were wrong with the ontology and 1 of 10 with the JSON. This is too few to
+          say that one file is better.</li>
+        <li><strong>P2</strong> added useful warnings: all 10 answers to Q22 mention possible duplicates. With P1, none did.</li></ul></div>
+    <div><h3>Limits</h3>
+      <ul><li>The questions are precise. A vague question such as "what is the fuel capacity?" was not tested.</li>
+        <li>Q20 is graded by searching for words. Three correct answers were marked for review.</li>
+        <li>One "no" in Q23 says "not confirmed", which is the same idea as "unknown".</li></ul></div>
+    <div class="conclusion"><h3>What it says about the main question</h3>
+      <p>The ontology stores these terms as plain text, so it adds little meaning here. For counting, a query is the safer
+        choice: a wrong count looks as certain as a correct one.</p></div>
+  </div>
+</section>
+
+<!-- ==================================================== EXPERIMENT V -->
+<section class="panel" id="experiment-5" role="tabpanel" aria-labelledby="tab-experiment-5">
+  <header class="lead">
+    <p class="kind">Experiment V · Engineering information across the vessel lifecycle</p>
+    <h1>A clear note was enough for the model, but the reasoner cannot read it</h1>
+    <p>All 100 answers agree with the reference, with both files. HermiT could be asked only 1 of the 5 questions.</p>
+  </header>
+
+  <div class="columns">
+    <div><h3>Role in the study</h3>
+      <p>Ship data is replaced, corrected and never complete. The file still contains the old values next to the notes that
+        correct them.</p></div>
+    <div><h3>Hypothesis</h3>
+      <p>H4: the language model can do better than the reasoner here, because the corrections are written only as text.</p></div>
+    <div><h3>Assumptions</h3>
+      <ul><li>The notes are correct. The drawings that they mention are not in the repository and were not checked.</li>
+        <li>Both files contain the same notes, word for word. This was checked.</li></ul></div>
+    <div><h3>Method</h3>
+      <p>5 questions, 2 files, 2 prompts, 5 repetitions: 100 calls. The grading rules were fixed before the calls. A separate word check
+        shows whether the deciding reason is mentioned. It does not change the score.</p></div>
+  </div>
+
+  <h2>What the data says, and who can use it</h2>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Case</th><th>Text in the file</th><th>HermiT</th><th>GPT-6 Luna</th></tr></thead>
+    <tbody>
+      <tr><td>Replaced: tank list (Q25, Q28)</td><td>"Superseded by the polarkonsult tank plan [...] use that, not this array, when the tank
+        data matters."</td><td>Finds the file name (Q25), after a person chose the right entry</td><td>Uses the note</td></tr>
+      <tr><td>Corrected: propulsion (Q26, Q27)</td><td>"Corrected by the engine room arrangement: [...] are PM azimuth drives [...] disregard this
+        inferred entry in favour of that one."</td><td>Not applicable: no axiom says that one statement corrects another</td><td>Uses the note</td></tr>
+      <tr><td>Incomplete: equipment (Q29)</td><td>"It is NOT a full outfit list"</td><td>Not applicable: only text</td><td>Uses the note</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Results</h2>
+  <div data-results="5"></div>
+
+  <div class="columns">
+    <div><h3>Findings</h3>
+      <ul><li><strong>A and B:</strong> the model answered four questions that HermiT cannot be asked. This is a limit of the current ontology,
+          not of reasoners in general.</li>
+        <li><strong>B and C:</strong> the conclusions are the same with both files.</li>
+        <li><strong>P2 with JSON (Q26):</strong> all 5 answers say that the file never states whether azimuth drives can also be cycloidal. An
+          ontology could state this with disjoint classes.</li></ul></div>
+    <div><h3>Limits</h3>
+      <ul><li><strong>A perfect score is not a perfect interpreter.</strong> The notes give instructions, and the questions point to
+          them.</li>
+        <li>The test shows that the model finds and follows a note. It does not show that it can decide which of two documents is
+          right.</li>
+        <li>Every configuration has the maximum score, so they cannot be ranked.</li></ul></div>
+    <div class="conclusion"><h3>What it says about the main question</h3>
+      <p>Text notes and a language model can replace formal relationships while the notes are clear. The ontology would add value if it
+        stated <code>supersedes</code> and <code>corrects</code> as relationships.</p></div>
+  </div>
+</section>
+
+<!-- ==================================================== EXPERIMENT VI -->
+<section class="panel" id="experiment-6" role="tabpanel" aria-labelledby="tab-experiment-6">
+  <header class="lead">
+    <p class="kind">Experiment VI · Controlled semantic modifications</p>
+    <h1>With the strict prompt, the model followed every rule. With the minimal prompt, it sometimes invented one.</h1>
+    <p>The ship data stayed the same and only the formal rules changed. With P2, 65 of 65 answers agree with HermiT. With P1, 58 of
+      65.</p>
+  </header>
+
+  <div class="columns">
+    <div><h3>Role in the study</h3>
+      <p>A correct answer may come from general knowledge. Changing only the axioms (formal rules) shows whether the model really
+        reads them.</p></div>
+    <div><h3>Hypothesis</h3>
+      <p>H3, and one precise prediction: a reliable model changes its answer to Q31 from "unknown" (V0) to "no" (V2). "No" in both means
+        that it assumed the rule.</p></div>
+    <div><h3>Assumptions</h3>
+      <ul><li>The added rule is a test convention. It is not a claim about real tanks.</li>
+        <li>In V4 only Q32 is asked, because any statement follows from a contradictory ontology.</li></ul></div>
+    <div><h3>Method</h3>
+      <p>5 versions, 3 questions, 2 prompts, 5 repetitions: 130 calls. HermiT confirmed all 13 references before the first call. The model
+        was never told that a file was modified. The JSON has no axioms to change, so Test C is not applicable.</p></div>
+  </div>
+
+  <h2>Choose a version of the ontology</h2>
+  <figure>
+    <div class="switch" role="group" aria-label="Ontology version" id="version-switch"></div>
+    <div id="version-figure" aria-live="polite"></div>
+  </figure>
+
+  <h2>Results</h2>
+  <div data-results="6"></div>
+
+  <div class="columns">
+    <div><h3>Findings</h3>
+      <ul><li><strong>V0 to V2, new rule (Q31):</strong> with P2 all 5 answers change from "unknown" to "no". With P1, 4 of 5 already said "no"
+          before the rule existed.</li>
+        <li><strong>V0 to V1, type removed (Q30):</strong> all 10 answers still say "Tank", and all explain it with the domain of
+          <code>partOfShip</code>.</li>
+        <li><strong>V1 to V3, name removed (Q30):</strong> same answers and same reasons, so there is no sign that the name gave the
+          answer.</li>
+        <li><strong>V2 to V4, contradiction (Q32):</strong> found in all 10 answers, with no false alarm in the 40 answers for V0 to
+          V3.</li></ul></div>
+    <div><h3>Limits</h3>
+      <ul><li>A correct answer does not prove formal reasoning. These are short and common patterns.</li>
+        <li>P2 tells the model not to treat missing information as "no". Part of its result comes from the instruction.</li>
+        <li>One individual, and V3 still contains some indirect clues.</li></ul></div>
+    <div class="conclusion"><h3>What it says about the main question</h3>
+      <p>Explicit rules guide the model, so an ontology is useful to it. The safest ontology for this use states which classes
+        exclude each other, instead of leaving the gap open.</p></div>
+  </div>
+</section>
+
+<!-- ==================================================== FUTURE WORK -->
+<section class="panel" id="future-work" role="tabpanel" aria-labelledby="tab-future-work">
+  <header class="lead">
+    <p class="kind">Limits and future work</p>
+    <h1>A pilot with one model, one ship and few repetitions</h1>
+    <p>The results show where to look. They do not support statistical claims. The next steps are listed by priority.</p>
+  </header>
+
+  <h2>Three improvements to make first</h2>
+  <div class="columns">
+    <div><h3>1. Use a stronger model</h3>
+      <p>GPT-6 Luna is a low-cost model and is not recommended for the toughest questions, such as Q14 and Q31, where the answer depends on
+        what is <em>not</em> stated. Run at least these with a stronger model and compare model families.</p></div>
+    <div><h3>2. Run more experiments</h3>
+      <p>Most questions have 5 repetitions for each configuration, and Experiment I has only 1. One different answer changes a score by 20
+        points. Add repetitions, and above all more questions, objects and ships.</p></div>
+    <div><h3>3. Refine the questions</h3>
+      <p>Some questions can be correctly answered with "no" or with "unknown" (Q16, Q17, Q23). Define the accepted answers before the run, or
+        split the question: "Is it stated?" and "Is it true?"</p></div>
+  </div>
+
+  <h2>What would the next run cost?</h2>
+  <p>Based on the average tokens measured in this study. Change the numbers to plan a run.</p>
+  <form id="cost-form" class="calculator">
+    <label>Model <select id="cost-model"><option value="gpt-6.3-astra">GPT-6.3 Astra</option><option value="gpt-6-luna">GPT-6 Luna</option></select></label>
+    <label>File <select id="cost-file"><option>OWL</option><option>JSON</option></select></label>
+    <label>Questions <input id="cost-questions" type="number" min="1" max="1000" value="2"></label>
+    <label>Prompts <input id="cost-prompts" type="number" min="1" max="10" value="2"></label>
+    <label>Repetitions <input id="cost-repetitions" type="number" min="1" max="1000" value="5"></label>
+  </form>
+  <p id="cost-result" class="result" role="status"></p>
+  <p class="note">List prices of 23 December 2026 in USD per million tokens (input without cache, cached input, output): Astra 10.00, 0.40, 40.00;
+    Luna 0.125, 0.01, 0.50. "With cache" assumes the cache share measured with Luna. Astra never used the cache in its 6
+    calls, so plan for the higher value.</p>
+
+  <h2>Further recommendations</h2>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Recommendation</th><th>Why: what this study showed</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Add Test D: enriched JSON</strong></td><td>The ontology contains more knowledge than the JSON. A better result may come from
+        the knowledge and not from the OWL format. This is the main objection that a reviewer could raise.</td><td>Put the same classes, links and rules in a
+        compact JSON. D against C measures the knowledge, B against D measures the format.</td></tr>
+      <tr><td><strong>Add Test E: model with reasoner</strong></td><td>The model miscounts and fills gaps. HermiT cannot read notes. Each OWL call sends 164,000
+        tokens.</td><td>Let the model write a query, let HermiT or SPARQL answer it, and let the model explain the result. This tests H4 directly.</td></tr>
+      <tr><td><strong>Ask each question in several ways</strong></td><td>Q09 and Q31 (V0) ask almost the same about the same file. With P1, 5 of 5 and 1 of 5 answers
+        agree.</td><td>Use 3 to 5 wordings for each question and report the variation between them.</td></tr>
+      <tr><td><strong>Ask experts to review</strong></td><td>In Experiments IV to VI, the answers were also read by an AI assistant (Claude), not by a naval
+        architect.</td><td>Two naval architects grade a sample without knowing the configuration. Report how often they agree (Cohen's kappa).</td></tr>
+      <tr><td><strong>Report the missing metrics</strong></td><td>The protocol planned a rate of unsupported statements and a score for the evidence (0 to 2).
+        Neither was measured.</td><td>The full answers are saved, so both can be graded without new calls.</td></tr>
+      <tr><td><strong>Use suitable statistics</strong></td><td>Five answers to one question are not five independent observations.</td><td>Report confidence
+        intervals grouped by question, or a mixed-effects model with the question as a random effect.</td></tr>
+      <tr><td><strong>Remove the hint</strong></td><td>Both prompts name "unknown" as a possible answer.</td><td>Repeat a sample without this sentence, or
+        grade a free answer.</td></tr>
+      <tr><td><strong>Make the easy tests harder</strong></td><td>Experiments I and V reached the maximum score, so they cannot separate the configurations.</td>
+        <td>V: ask "What propulsion does Gunnerus have?", or remove the note. VI: use longer chains of rules and change name, label and link one at a
+          time.</td></tr>
+      <tr><td><strong>Improve the ontology</strong></td><td>It has no disjoint classes and stores corrections only as text.</td><td>Add disjoint classes,
+        <code>supersedes</code>, <code>corrects</code> and equipment objects. Then repeat Experiments III and V.</td></tr>
+      <tr><td><strong>Report the exact set-up</strong></td><td>Models change over time, and only one reasoning effort was used.</td><td>State the model version and
+        date in the paper, and test the reasoning effort as a variable.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Data, notebooks and all saved answers: <a href="https://github.com/icarofonseca/ontoloship">github.com/icarofonseca/ontoloship</a>, folder
+    <code>Onthology_Verification</code>. The scores and charts on this page are calculated from those files.</p>
+</footer>
+
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="viewer-head"><h2 id="viewer-title"></h2><button id="viewer-close" type="button">Close</button></div>
+  <div id="viewer-body"></div>
+</dialog>
+<div id="tooltip" role="tooltip" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
