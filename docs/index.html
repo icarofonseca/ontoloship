@@ -112,25 +112,28 @@
   <table class="stack">
     <thead><tr><th>Hypothesis</th><th>Result</th><th>Evidence</th></tr></thead>
     <tbody>
-      <tr><td><strong>H1. Retrieval.</strong> A language model (LLM) finds stated information equally well in JSON and in an ontology in comparison to an Ontology reasoner.</td>
+      <tr><td><strong>H1. Retrieval.</strong> A language model (LLM) finds stated information as well as the ontology reasoner
+        (HermiT, called "the reasoner" below), and equally well in both database formats: JSON and ontology (OWL).</td>
         <td><strong>Supported</strong></td>
-        <td>Experiment I: 10/10 with both files. In Experiment IV, the listed and reported values (Q18, Q21) were correct
+        <td>Experiment I: 10/10 with both databases. In Experiment IV, the listed and reported values (Q18, Q21) were correct
           in all 40 answers.</td></tr>
-      <tr><td><strong>H2. Meaning.</strong> An ontology makes the interpretation more consistent when a definition differs from everyday
-        language.</td>
+      <tr><td><strong>H2. Meaning.</strong> When a definition differs from everyday language, a language model (LLM) interprets it
+        more consistently with the OWL database than with the JSON database.</td>
         <td><strong>Supported, with one open point</strong></td>
-        <td>Q09: 10/10 with the ontology, 0/10 with JSON. Q13: 10/10 and 0/10. The ontology also contains more knowledge than
-          the JSON, so the effect of the <em>format</em> is not separated from the effect of the <em>knowledge</em>.</td></tr>
-      <tr><td><strong>H3. Formal reasoning.</strong> A reasoner is more reliable for logical conclusions, negative statements and
-        consistency.</td>
+        <td>Q09: 10/10 with the OWL database, 0/10 with the JSON database. Q13: 10/10 with the OWL database and 0/10 with the JSON database. The OWL database also contains
+          more knowledge than the JSON database, so the effect of the <em>format</em> is not separated from the effect of the
+          <em>knowledge</em>.</td></tr>
+      <tr><td><strong>H3. Formal reasoning.</strong> The reasoner is more reliable than a language model (LLM) for logical
+        conclusions, negative statements and consistency, when both read the OWL database.</td>
         <td><strong>Partly supported</strong></td>
-        <td>For open cases, yes: the model answered "no" instead of "unknown" in 8 of 10 answers to Q14 and in 7 of 15 P1 answers to
-          Q31. For class inference and consistency, no difference was found: all 50 consistency answers (Q32) were
-          correct.</td></tr>
-      <tr><td><strong>H4. Complementarity.</strong> A language model adds value where the meaning is not formalised.</td>
+        <td>For open cases, yes: the language model (LLM) answered "no" instead of "unknown" in 8 of 10 answers to Q14 and in
+          7 of 15 P1 answers to Q31. For class inference and consistency, no difference was found: all 50 consistency answers
+          (Q32) were correct.</td></tr>
+      <tr><td><strong>H4. Complementarity.</strong> A language model (LLM) adds value where the meaning is not formalised, so the
+        reasoner cannot use it.</td>
         <td><strong>Supported</strong></td>
-        <td>HermiT could not be asked 8 questions of Experiments IV and V (Q20, Q22 to Q24, Q26 to Q29). With the ontology,
-          all 80 answers of the model agree with the reference.</td></tr>
+        <td>The reasoner could not be asked 8 questions of Experiments IV and V (Q20, Q22 to Q24, Q26 to Q29). With the
+          OWL database, all 80 answers of the language model (LLM) agree with the reference.</td></tr>
     </tbody>
   </table>
   </div>
