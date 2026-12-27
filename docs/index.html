@@ -249,7 +249,7 @@
   <header class="lead">
     <p class="kind">Experiment I · Baseline · Explicit information retrieval</p>
     <p class="asks"><strong>Question:</strong> Can a large language model (LLM) retrieve stated information as well as an ontology reasoner?</p>
-    <h1>Both files gave the right answers. The most important result was the cost.</h1>
+    <h1>Both database files gave the right answers. The most important result was the cost.</h1>
     <p>With GPT-6.3 Astra, 6 questions cost over USD 10. The experiment was stopped and every later run used GPT-6 Luna.</p>
   </header>
 
@@ -267,13 +267,14 @@
         in Q05 is also scored with precision and recall.</p></div>
   </div>
 
-  <h2>The cost of one question with the ontology</h2>
+  <h2>The cost of one question</h2>
   <figure>
     <figcaption><p>Average estimated cost of one call, in USD. Prompt cache not used in any of these calls.</p></figcaption>
     <div id="cost-chart"></div>
   </figure>
   <ul>
-    <li>Each call sends the whole ontology, about 164,000 tokens. The question itself is a very small part.</li>
+    <li>Each call sends the whole database: about 164,000 tokens for OWL and 7,000 for JSON. The question itself is a very small
+      part.</li>
     <li>For the same input, Astra cost about <strong id="astra-factor"></strong> times more than Luna.</li>
     <li>The 6 Astra calls are estimated at <strong id="astra-total"></strong>, and OpenAI charged over USD 10. All
       <span id="luna-count"></span> Luna calls of the six experiments together are estimated at <strong id="luna-total"></strong>.</li>

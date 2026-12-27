@@ -429,11 +429,15 @@ byId("inputs").append(el("table", { class: "stack" },
     el("td", {}, name), el("td", {}, used),
     el("td", {}, el("a", { href: `${GITHUB}${commit}/${path}` }, path.split("/").pop())))))));
 
-const baseline = luna.filter((row) => row.c.includes("OWL") && row.h === 0 && experiment(1).answers.includes(row));
-const callCost = { astra: mean(astra, (row) => row.u), luna: mean(baseline, (row) => row.u) };
+const baseline = luna.filter((row) => row.h === 0 && experiment(1).answers.includes(row));
+const callCost = {
+  astra: mean(astra, (row) => row.u), luna: mean(baseline.filter((row) => !isJson(row)), (row) => row.u),
+  lunaJson: mean(baseline.filter(isJson), (row) => row.u),
+};
 drawSingleBars("cost-chart", [
-  { name: "GPT-6.3 Astra, ontology", value: callCost.astra, label: usd(callCost.astra), kind: "owl" },
-  { name: "GPT-6 Luna, ontology", value: callCost.luna, label: usd(callCost.luna, 3), kind: "owl" },
+  { name: "GPT-6.3 Astra, OWL database", value: callCost.astra, label: usd(callCost.astra), kind: "owl" },
+  { name: "GPT-6 Luna, OWL database", value: callCost.luna, label: usd(callCost.luna, 3), kind: "owl" },
+  { name: "GPT-6 Luna, JSON database", value: callCost.lunaJson, label: usd(callCost.lunaJson, 3), kind: "json" },
 ]);
 byId("astra-factor").textContent = Math.round(callCost.astra / callCost.luna);
 byId("astra-total").textContent = usd(sum(astra, (row) => row.u));
