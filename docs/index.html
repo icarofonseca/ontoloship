@@ -140,6 +140,36 @@
   <p class="note">HermiT defines most of the reference answers. Its perfect score is therefore a definition, not an independent
     result.</p>
 
+  <h2 id="costs">Tokens and cost</h2>
+  <p>Each call sends the complete database, so <span data-cost="inputShare"></span> of all tokens are input. The cost depends
+    mostly on the size of the database and on the language model (LLM), and much less on the question.</p>
+  <figure>
+    <figcaption><p>Total estimated cost of the six experiments: <strong data-cost="total"></strong> for
+      <span data-cost="calls"></span> calls</p></figcaption>
+    <div id="total-cost-chart"></div>
+  </figure>
+  <div class="scroll" id="cost-table"></div>
+  <h3>What the numbers show</h3>
+  <ul>
+    <li><strong>Database.</strong> In Experiments I to V, both databases received the same questions. The OWL database needed
+      <span data-cost="tokenRatio"></span> times more input tokens than the JSON database and cost
+      <span data-cost="costRatio"></span> times more (<span data-cost="pairedOwl"></span> against
+      <span data-cost="pairedJson"></span>).</li>
+    <li><strong>What the extra cost gave.</strong> In Experiments II and III, the OWL database gave
+      <span data-cost="moreAgreed"></span> more answers that agree with the reference, for <span data-cost="extraUseful"></span>
+      more. In Experiments I, IV and V, it cost <span data-cost="extraOther"></span> more and the agreement was practically the
+      same.</li>
+    <li><strong>Language model (LLM).</strong> The <span data-cost="astraCalls"></span> calls with GPT-6.3 Astra used
+      <span data-cost="astraTokens"></span> of the tokens, but caused <span data-cost="astraShare"></span> of the total cost.</li>
+    <li><strong>Prompt cache.</strong> OpenAI charges less for input that it has recently read.
+      <span data-cost="cachedShare"></span> of the GPT-6 Luna input tokens were reused in this way. Without the cache, its
+      <span data-cost="lunaCalls"></span> calls would cost about <span data-cost="lunaNoCache"></span> instead of
+      <span data-cost="luna"></span>.</li>
+  </ul>
+  <p class="note">M = million tokens. Costs are estimates from the token counts and the list prices of 23 December 2026. For the GPT-6.3 Astra calls,
+    OpenAI charged over USD 10. The reasoner runs on a local computer, so it uses no tokens and has no cost per call. To estimate a
+    new run, use the <a href="#cost-form">cost calculator</a>.</p>
+
   <h2 id="methodology">Methodology shared by all experiments</h2>
   <div class="columns three">
     <div>

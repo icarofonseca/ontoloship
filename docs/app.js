@@ -354,6 +354,49 @@ function drawCost() {
     " without cache, ", el("strong", {}, show(calls * perCall(cachedShare))), " with cache.");
 }
 
+/* ------------------------------------------- Tokens and cost (Summary tab) */
+
+function drawCostSummary() {
+  const cost = (rows) => sum(rows, (row) => row.u);
+  const input = (rows) => sum(rows, (row) => row.i);
+  const output = (rows) => sum(rows, (row) => row.o);
+  const owl = (rows) => rows.filter((row) => !isJson(row));
+  const json = (rows) => rows.filter(isJson);
+  const percent = (share, digits = 0) => (100 * share).toFixed(digits) + "%";
+  const lunaIn = (...numbers) => numbers.flatMap((n) => experiment(n).answers.filter((row) => luna.includes(row)));
+
+  const both = lunaIn(1, 2, 3, 4, 5); // Experiment VI has no JSON test
+  const useful = lunaIn(2, 3), other = lunaIn(1, 4, 5);
+  const extra = (rows) => usd(cost(owl(rows)) - cost(json(rows)));
+  const price = PRICES["gpt-6-luna"];
+  const facts = {
+    total: usd(cost(allAnswers)), calls: allAnswers.length,
+    inputShare: percent(input(allAnswers) / (input(allAnswers) + output(allAnswers)), 1),
+    tokenRatio: Math.round(input(owl(both)) / input(json(both))), costRatio: Math.round(cost(owl(both)) / cost(json(both))),
+    pairedOwl: usd(cost(owl(both))), pairedJson: usd(cost(json(both))),
+    moreAgreed: score(owl(useful)).agreed - score(json(useful)).agreed, extraUseful: extra(useful), extraOther: extra(other),
+    astraCalls: astra.length, astraTokens: percent(input(astra) / input(allAnswers), 1), astraShare: percent(cost(astra) / cost(allAnswers)),
+    cachedShare: percent(sum(luna, (row) => row.h) / input(luna)), lunaCalls: luna.length, luna: usd(cost(luna)),
+    lunaNoCache: usd((input(luna) * price.input + output(luna) * price.output) / 1e6),
+  };
+  for (const node of document.querySelectorAll("[data-cost]")) node.textContent = facts[node.dataset.cost];
+
+  drawSingleBars("total-cost-chart", [
+    ["GPT-6.3 Astra, OWL database", astra, "owl"], ["GPT-6 Luna, OWL database", owl(luna), "owl"], ["GPT-6 Luna, JSON database", json(luna), "json"],
+  ].map(([name, rows, kind]) => ({ name: `${name} (${rows.length} calls)`, value: cost(rows), label: usd(cost(rows)), kind })));
+
+  const million = (value) => (value / 1e6).toFixed(2) + " M";
+  const cells = (value, rows) => [owl(rows), json(rows)].map((part) => (part.length ? value(part) : "–"));
+  const line = (name, rows, link) => el("tr", {}, el("td", {}, link ? el("a", { href: link }, name) : el("strong", {}, name)),
+    ...[rows.length, ...cells((part) => million(input(part)), rows), ...cells((part) => output(part).toLocaleString("en"), rows),
+      ...cells((part) => usd(cost(part)), rows)].map((text) => el("td", { class: "number" }, text)));
+  byId("cost-table").append(el("table", { class: "stack" },
+    el("thead", {}, el("tr", {}, ...["Experiment", "Calls", "Input tokens, OWL", "Input tokens, JSON", "Output tokens, OWL", "Output tokens, JSON",
+      "Cost, OWL", "Cost, JSON"].map((h) => el("th", {}, h)))),
+    el("tbody", {}, ...NAMES.map((name, i) => line(name, lunaIn(i + 1), `#experiment-${i + 1}`)),
+      line("I to VI, GPT-6 Luna", luna), line("I. Baseline, GPT-6.3 Astra", astra), line("Total", allAnswers))));
+}
+
 /* ----------------------------------------------------------------- Start */
 
 byId("fig-questions").textContent = sum(DATA.experiments, (e) => Object.keys(e.questions).length);
@@ -412,6 +455,7 @@ byId("version-switch").append(...Object.keys(VERSIONS).map((v) => el("button", {
 onSwitch(byId("version-switch"), drawVersion);
 drawVersion("V2");
 
+drawCostSummary();
 byId("cost-form").addEventListener("input", drawCost);
 byId("cost-form").addEventListener("submit", (event) => event.preventDefault());
 drawCost();

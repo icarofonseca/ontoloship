@@ -80,6 +80,7 @@ table { border-collapse: collapse; width: 100%; font-size: 15px; }
 th { text-align: left; font-size: 14px; color: var(--muted); font-weight: 600; vertical-align: bottom; }
 th, td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--line); }
 td { vertical-align: top; }
+#cost-table { margin-bottom: 24px; }
 .perspectives td:first-child { white-space: nowrap; font-weight: 650; }
 [data-score], .number { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
