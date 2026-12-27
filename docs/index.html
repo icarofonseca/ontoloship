@@ -70,10 +70,10 @@
     <thead><tr><th>Experiment</th><th>What it asks</th><th>OWL</th><th>JSON</th><th>What it says about the main question</th></tr></thead>
     <tbody>
       <tr><td><a href="#experiment-1">I. Baseline</a></td>
-        <td>Does an ontology help to find a fact that is already written in the file?</td>
+        <td>Can a large language model (LLM) retrieve stated information as well as an ontology reasoner?</td>
         <td data-score="1 OWL"></td><td data-score="1 JSON"></td>
-        <td><strong>Not needed.</strong> Both files gave correct answers. The main lesson was the cost: 6 calls with GPT-6.3 Astra
-          cost over USD 10.</td></tr>
+        <td><strong>Yes, with both databases.</strong> An ontology is not needed to find stated facts. The main lesson was the
+          cost: 6 calls with GPT-6.3 Astra cost over USD 10.</td></tr>
       <tr><td><a href="#experiment-2">II. Meaning</a></td>
         <td>Does the model use the definitions of the ontology, or everyday ideas?</td>
         <td data-score="2 OWL"></td><td data-score="2 JSON"></td>
@@ -248,6 +248,7 @@
 <section class="panel" id="experiment-1" role="tabpanel" aria-labelledby="tab-experiment-1">
   <header class="lead">
     <p class="kind">Experiment I · Baseline · Explicit information retrieval</p>
+    <p class="asks"><strong>Question:</strong> Can a large language model (LLM) retrieve stated information as well as an ontology reasoner?</p>
     <h1>Both files gave the right answers. The most important result was the cost.</h1>
     <p>With GPT-6.3 Astra, 6 questions cost over USD 10. The experiment was stopped and every later run used GPT-6 Luna.</p>
   </header>
@@ -302,6 +303,7 @@
 <section class="panel" id="experiment-2" role="tabpanel" aria-labelledby="tab-experiment-2">
   <header class="lead">
     <p class="kind">Experiment II · Semantic classification</p>
+    <p class="asks"><strong>Question:</strong> Does the language model (LLM) use the definitions of the ontology, or everyday ideas?</p>
     <h1>The ontology replaced the everyday idea of a tank with the agreed definition</h1>
     <p>Asked whether Tank 1 is a material object, the model said "yes" 10 times out of 10 with the JSON, and "unknown" 10 times out of 10
       with the ontology.</p>
@@ -364,6 +366,7 @@
 <section class="panel" id="experiment-3" role="tabpanel" aria-labelledby="tab-experiment-3">
   <header class="lead">
     <p class="kind">Experiment III · Physical entities versus information representations</p>
+    <p class="asks"><strong>Question:</strong> Does the language model (LLM) separate a real tank from the record that describes it?</p>
     <h1>Explicit links tell a real tank from its record. Open questions stay difficult.</h1>
     <p>Asked how many records are linked to a tank, the model was right 10 times out of 10 with the ontology and never with the JSON.</p>
   </header>
@@ -419,6 +422,7 @@
 <section class="panel" id="experiment-4" role="tabpanel" aria-labelledby="tab-experiment-4">
   <header class="lead">
     <p class="kind">Experiment IV · Engineering terminology and numerical interpretation</p>
+    <p class="asks"><strong>Question:</strong> Does the language model (LLM) separate wording, classification codes and quantities?</p>
     <h1>The model kept terms, codes and quantities apart. Its errors were in counting.</h1>
     <p>Only 4 of 140 answers are really wrong. All four count 10 fuel records instead of 9.</p>
   </header>
@@ -469,6 +473,7 @@
 <section class="panel" id="experiment-5" role="tabpanel" aria-labelledby="tab-experiment-5">
   <header class="lead">
     <p class="kind">Experiment V · Engineering information across the vessel lifecycle</p>
+    <p class="asks"><strong>Question:</strong> Does the language model (LLM) handle replaced, corrected and incomplete information?</p>
     <h1>A clear note was enough for the model, but the reasoner cannot read it</h1>
     <p>All 100 answers agree with the reference, with both files. HermiT could be asked only 1 of the 5 questions.</p>
   </header>
@@ -527,6 +532,7 @@
 <section class="panel" id="experiment-6" role="tabpanel" aria-labelledby="tab-experiment-6">
   <header class="lead">
     <p class="kind">Experiment VI · Controlled semantic modifications</p>
+    <p class="asks"><strong>Question:</strong> Does the answer change when only the formal rules change?</p>
     <h1>With the strict prompt, the model followed every rule. With the minimal prompt, it sometimes invented one.</h1>
     <p>The ship data stayed the same and only the formal rules changed. With P2, 65 of 65 answers agree with HermiT. With P1, 58 of
       65.</p>

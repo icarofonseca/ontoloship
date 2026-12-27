@@ -55,6 +55,7 @@ pre { background: var(--soft); padding: 12px 14px; border-radius: 6px; overflow-
 .answer { font-size: 20px; line-height: 1.45; margin: 24px 0 14px; }
 .lead { max-width: 900px; margin-bottom: 32px; }
 .lead p:last-child { font-size: 19px; line-height: 1.45; }
+.asks { font-size: 19px; line-height: 1.45; margin-bottom: 16px; }
 .kind { color: var(--muted); font-weight: 600; font-size: 15px; }
 .columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 24px 32px; margin: 24px 0; }
 .columns.three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
