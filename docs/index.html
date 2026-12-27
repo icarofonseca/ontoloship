@@ -29,9 +29,11 @@
   <div class="hero">
     <div>
       <h1>Do We Still Need Ontologies in the Age of Large Language Models?</h1>
-      <p class="byline">An experimental investigation of semantic interpretation in naval architecture<br>
+      <h2>An experimental investigation of semantic interpretation using ship data context</h2>
+      <p class="byline">
         Felipe Ferrari and Icaro Fonseca · December 2026 · Pilot study with the research vessel RV Gunnerus</p>
-      <p class="answer"><strong>Yes, but not for everything.</strong> To find a stated fact, a plain JSON file was as good as the
+      <p class="answer">For a short answer: <strong>Yes, but not for everything.</strong></p>
+      <p>To find a stated fact, JSON data and ontology-format data in OWL were used; the plain JSON file was as good as the
         ontology, with about 23 times fewer tokens. The ontology changed the answers when they depended on what a concept
         means, or on how a record is linked to a real object.</p>
       <p>The language model was least reliable about what the ontology does <em>not</em> say. The formal reasoner
@@ -105,13 +107,12 @@
     engineering. "Differs" does not mean "wrong".</p>
 
   <h2 id="hypotheses">Hypotheses and what the results say</h2>
-  <p>The four hypotheses come from the experiments document, dated 21 December 2026. The runs started on 24 December. They were not
-    formally registered before the study.</p>
+  <p>All tests were conducted to investigate these four hypotheses:</p>
   <div class="scroll">
   <table class="stack">
     <thead><tr><th>Hypothesis</th><th>Result</th><th>Evidence</th></tr></thead>
     <tbody>
-      <tr><td><strong>H1. Retrieval.</strong> A language model finds stated information equally well in JSON and in an ontology.</td>
+      <tr><td><strong>H1. Retrieval.</strong> A language model (LLM) finds stated information equally well in JSON and in an ontology in comparison to an Ontology reasoner.</td>
         <td><strong>Supported</strong></td>
         <td>Experiment I: 10/10 with both files. In Experiment IV, the listed and reported values (Q18, Q21) were correct
           in all 40 answers.</td></tr>
