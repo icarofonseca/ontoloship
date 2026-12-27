@@ -184,7 +184,7 @@ function resultCell(rows, title, question) {
   if (!rows[0].t) return el("div", { class: "cell plain" }, rows[0].a); // HermiT
   const agreed = rows.filter((row) => verdict(row) === "agrees").length;
   const review = rows.filter((row) => verdict(row) === "review").length;
-  const level = agreed === rows.length ? "" : agreed * 2 > rows.length ? "some" : "most";
+  const level = agreed === rows.length ? "all" : agreed * 2 > rows.length ? "some" : "most";
   const text = conclusionText(rows) + (review ? ` (${review} to review)` : "");
   const cell = el("button", { class: `cell ${level}`, type: "button", "aria-label": `${title}: ${agreed} of ${rows.length} agree. ${text}. Open the answers` },
     el("b", {}, `${agreed} of ${rows.length}`),
@@ -281,7 +281,8 @@ function drawResults(container) {
         used.map(([rule, n]) => `${rule.q}, ${n} ${n > 1 ? "answers" : "answer"}: ${rule.why}`).join("; ") + "."));
     }
   }
-  parts.push(legend(["", "All agree"], ["some", "More than half agree"], ["most", "Half or fewer agree"]),
+  parts.push(legend(["all", "All agree"], ["some", "More than half agree"], ["most", "Half or fewer agree*"]),
+    el("p", { class: "note" }, "* Red means that the answers differ from the reference, not that they are always wrong."),
     el("div", { class: "scroll" }, labelCells(number === 6 ? versionGrid(e) : standardGrid(e))), summaryTable(e));
   container.replaceChildren(...parts);
 }
