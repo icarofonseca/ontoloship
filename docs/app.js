@@ -369,9 +369,22 @@ for (const cell of document.querySelectorAll("[data-score]")) {
 }
 for (const prompt of ["P1", "P2"]) byId("prompt-" + prompt).textContent = DATA.prompts[prompt];
 
-const FILES = { OWL: "gunnerus.owl (also V0)", JSON: "database/gunnerus_metadata.json" };
-byId("inputs").append(el("table", {}, el("tbody", {}, ...Object.entries(DATA.inputs).filter(([name]) => name !== "V0").map(([name, hash]) =>
-  el("tr", {}, el("td", {}, FILES[name] || `Experiment_Six/versions/gunnerus_${name}.owl`), el("td", {}, el("code", {}, hash)))))));
+/* Links point to a fixed commit, so they always open the version used in the experiments.
+   If an input file changes and the experiments are run again, update the commit here. */
+const GITHUB = "https://github.com/icarofonseca/ontoloship/blob/";
+const DATABASES = "4eaa07cd9572967a25e6c5f4297f7d7b09f20160";
+const VERSION_FILES = "1ebd4c4d3aab41cd98d7db05e44186d69c5a4717";
+const versionFile = (version) => [`OWL database, ${version}`, "VI", VERSION_FILES, `Onthology_Verification/Experiment_Six/versions/gunnerus_${version}.owl`];
+const INPUTS = [
+  ["JSON database", "I to V", DATABASES, "database/gunnerus_metadata.json"],
+  ["OWL database", "I to V, and VI as V0", DATABASES, "gunnerus.owl"],
+  ...["V1", "V2", "V3", "V4"].map(versionFile),
+];
+byId("inputs").append(el("table", { class: "stack" },
+  el("thead", {}, el("tr", {}, ...["Input", "Experiments", "File on GitHub"].map((h) => el("th", {}, h)))),
+  el("tbody", {}, ...INPUTS.map(([name, used, commit, path]) => el("tr", {},
+    el("td", {}, name), el("td", {}, used),
+    el("td", {}, el("a", { href: `${GITHUB}${commit}/${path}` }, path.split("/").pop())))))));
 
 const baseline = luna.filter((row) => row.c.includes("OWL") && row.h === 0 && experiment(1).answers.includes(row));
 const callCost = { astra: mean(astra, (row) => row.u), luna: mean(baseline, (row) => row.u) };
