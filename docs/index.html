@@ -649,11 +649,18 @@
   <table class="stack">
     <thead><tr><th>Recommendation</th><th>Why: what this study showed</th><th>How</th></tr></thead>
     <tbody>
-      <tr><td><strong>Add Test D: enriched JSON</strong></td><td>The ontology contains more knowledge than the JSON. A better result may come from
-        the knowledge and not from the OWL format. This is the main objection that a reviewer could raise.</td><td>Put the same classes, links and rules in a
-        compact JSON. D against C measures the knowledge, B against D measures the format.</td></tr>
-      <tr><td><strong>Add Test E: model with reasoner</strong></td><td>The model miscounts and fills gaps. HermiT cannot read notes. Each OWL call sends 164,000
-        tokens.</td><td>Let the model write a query, let HermiT or SPARQL answer it, and let the model explain the result. This tests H4 directly.</td></tr>
+      <tr><td><strong>Add the missing knowledge to the JSON database</strong></td><td>The OWL database contains more knowledge than the JSON
+        database. A better result may come from the knowledge and not from the format. This is the main objection that a reviewer could
+        raise.</td><td>Put the same classes, links and rules in a compact JSON. Compared with the original JSON, it shows the effect of the
+        knowledge. Compared with the OWL database, it shows the effect of the format.</td></tr>
+      <tr><td><strong>Host open models locally</strong></td><td>Cost stopped the runs with GPT-6.3 Astra. Each call also sends the complete database
+        to an external company, which may not be allowed for confidential ship data.</td><td>Run open language models (LLMs) on a local computer or
+        server and repeat the same questions. There is no price per call, so many more repetitions are possible, and the model version stays
+        fixed. The OWL database needs a model that accepts about 164,000 tokens; the JSON database needs only 7,000.</td></tr>
+      <tr><td><strong>Tune a model for ship data</strong></td><td>The language model (LLM) filled gaps with its own assumptions: it answered "no" instead of
+        "unknown" in 8 of 10 answers to Q14 with the OWL database.</td><td>Fine-tune an open model with example questions and checked answers,
+        including cases where "unknown" is correct. Take the examples from other ships and keep the questions of this study only for the test.
+        Compare the same model before and after tuning.</td></tr>
       <tr><td><strong>Ask each question in several ways</strong></td><td>Q09 and Q31 (V0) ask almost the same about the same file. With P1, 5 of 5 and 1 of 5 answers
         agree.</td><td>Use 3 to 5 wordings for each question and report the variation between them.</td></tr>
       <tr><td><strong>Ask experts to review</strong></td><td>In Experiments IV to VI, the answers were also read by an AI assistant (Claude), not by a naval
